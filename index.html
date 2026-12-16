@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ApnaPG - Smart PG Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #eef2ff;
+      --bg-gradient: radial-gradient(circle at top left, #e0e7ff 0%, #f8fafc 45%, #f0fdf4 100%);
+      --card: #ffffff;
+      --card-border: rgba(99, 102, 241, 0.12);
+      --text: #0f172a;
+      --muted: #64748b;
+      --input-bg: #f8fafc;
+      --input-border: #cbd5e1;
+      --item-bg: #ffffff;
+      --shadow: 0 10px 25px -5px rgba(30, 41, 59, 0.06), 0 4px 10px -6px rgba(30, 41, 59, 0.04);
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --bg-gradient: radial-gradient(circle at top left, #1e1b4b 0%, #0b1120 55%, #064e3b 140%);
+      --card: #111827;
+      --card-border: rgba(129, 140, 248, 0.18);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --input-bg: #1e293b;
+      --input-border: #334155;
+      --item-bg: #162033;
+      --shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; }
+    body {
+      background: var(--bg);
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text);
+      padding-bottom: 48px;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    /* Login Gate Screen */
+    .login-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .login-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      box-shadow: 0 20px 45px rgba(30, 41, 59, 0.14);
+      border-radius: 20px;
+      max-width: 400px;
+      width: 100%;
+      overflow: hidden;
+    }
+    .login-banner {
+      background: linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #7c3aed 100%);
+      color: #fff;
+      padding: 26px 22px;
+      text-align: center;
+      position: relative;
+    }
+    .login-theme-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .login-logo {
+      width: 48px; height: 48px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .login-banner h2 { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.02em; }
+    .login-banner p { font-size: 0.8rem; color: #c7d2fe; margin-top: 3px; }
+    .login-body { padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+    .login-error {
+      background: #ffe4e6;
+      color: #9f1239;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 9px 12px;
+      border-radius: 9px;
+      text-align: center;
+    }
+    .sync-pill {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 11px;
+      border-radius: 99px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(255,255,255,0.18);
+      color: #e0e7ff;
+    }
+
+    /* Vibrant Gradient Topbar */
+    .topbar {
+      background: linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #7c3aed 100%);
+      color: #fff;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 6px 20px rgba(79, 70, 229, 0.28);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; font-weight: 800;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .topbar h1 { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
+    .subtitle { font-size: 0.72rem; color: #c7d2fe; font-weight: 500; }
+
+    .nav-controls { display: flex; align-items: center; gap: 8px; }
+    .theme-btn, .logout-btn {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      height: 34px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.15s ease, background 0.2s;
+    }
+    .theme-btn { width: 34px; font-size: 0.95rem; }
+    .logout-btn { padding: 0 11px; font-size: 0.76rem; font-weight: 700; }
+    .theme-btn:hover, .logout-btn:hover { background: rgba(255, 255, 255, 0.28); transform: scale(1.03); }
+
+    .container { max-width: 640px; margin: 20px auto; padding: 0 14px; display: flex; flex-direction: column; gap: 18px; }
+    .hidden { display: none !important; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      padding: 18px;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+    .card h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Colored Accent Stat Cards */
+    .stats-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .stat { position: relative; overflow: hidden; padding: 16px 14px; }
+    .stat::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; }
+    .stat-total::before { background: linear-gradient(90deg, #4f46e5, #8b5cf6); }
+    .stat-paid::before { background: linear-gradient(90deg, #10b981, #059669); }
+    .stat-pending::before { background: linear-gradient(90deg, #f43f5e, #e11d48); }
+
+    .stat > span { font-size: 0.75rem; font-weight: 600; color: var(--muted); display: block; }
+    .stat h2 { font-size: 1.3rem; font-weight: 800; margin-top: 6px; letter-spacing: -0.02em; }
+    .c-indigo { color: #4f46e5; }
+    body.dark .c-indigo { color: #818cf8; }
+    .c-green { color: #059669; }
+    body.dark .c-green { color: #34d399; }
+    .c-red { color: #e11d48; }
+    body.dark .c-red { color: #fb7185; }
+
+    .form-grid { display: flex; flex-direction: column; gap: 10px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .filter-row { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; margin-bottom: 14px; }
+
+    input, select {
+      background: var(--input-bg);
+      color: var(--text);
+      padding: 11px 13px;
+      border: 1.5px solid var(--input-border);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      width: 100%;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: #6366f1;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.3);
+      transition: transform 0.15s ease, box-shadow 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(79, 70, 229, 0.38); }
+
+    .btn-sm {
+      padding: 7px 11px;
+      border-radius: 8px;
+      border: none;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.2s;
+    }
+    .btn-sm:hover { transform: translateY(-1px); opacity: 0.93; }
+    .btn-success { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
+    .btn-wa { background: linear-gradient(135deg, #22c55e, #16a34a); color: #fff; }
+    .btn-pdf { background: linear-gradient(135deg, #312e81, #4338ca); color: #fff; }
+    .btn-outline { background: rgba(99, 102, 241, 0.12); color: #4f46e5; }
+    body.dark .btn-outline { color: #a5b4fc; }
+    .btn-danger { background: rgba(244, 63, 94, 0.14); color: #e11d48; }
+    body.dark .btn-danger { color: #fda4af; }
+
+    .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 8px; flex-wrap: wrap; }
+    .section-header h3 { margin-bottom: 0; }
+    .badge-info {
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: rgba(79, 70, 229, 0.12);
+      color: #4f46e5;
+      padding: 5px 10px;
+      border-radius: 99px;
+    }
+    body.dark .badge-info { color: #a5b4fc; }
+
+    .list-container { display: flex; flex-direction: column; gap: 12px; }
+    .item-card {
+      background: var(--item-bg);
+      border: 1.5px solid var(--card-border);
+      padding: 14px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.15s ease, border-color 0.2s;
+    }
+    .item-card:hover { border-color: rgba(99, 102, 241, 0.4); }
+    .item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .room-pill {
+      display: inline-block;
+      background: rgba(79, 70, 229, 0.12);
+      color: #4f46e5;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-left: 6px;
+    }
+    body.dark .room-pill { color: #a5b4fc; }
+
+    .pass-pill {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.12);
+      color: #059669;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-left: 4px;
+    }
+    body.dark .pass-pill { color: #34d399; }
+
+    .meta-text { font-size: 0.81rem; color: var(--muted); line-height: 1.55; margin-top: 4px; }
+    .badge { padding: 4px 10px; border-radius: 99px; font-size: 0.72rem; font-weight: 800; white-space: nowrap; letter-spacing: 0.02em; }
+    .badge-paid { background: #d1fae5; color: #065f46; }
+    .badge-pending { background: #fef3c7; color: #92400e; }
+    .badge-overdue { background: #ffe4e6; color: #9f1239; }
+
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .mode-select { width: auto; padding: 6px 9px; font-size: 0.78rem; border-radius: 8px; }
+
+    .qr-box {
+      text-align: center;
+      background: var(--input-bg);
+      padding: 16px;
+      border-radius: 12px;
+      margin: 14px 0;
+      border: 1.5px dashed #818cf8;
+    }
+    .qr-box img {
+      width: 155px; height: 155px;
+      margin: 10px auto;
+      display: block;
+      border-radius: 10px;
+      padding: 6px;
+      background: #fff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .upi-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(79, 70, 229, 0.1);
+      color: #4f46e5;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+    body.dark .upi-chip { color: #a5b4fc; }
+
+    .empty-state { text-align: center; color: var(--muted); font-size: 0.88rem; padding: 20px 0; }
+
+    .modal {
+      position: fixed; inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px; z-index: 50;
+    }
+    .modal-content {
+      background: #ffffff;
+      color: #0f172a;
+      padding: 24px;
+      border-radius: 16px;
+      max-width: 400px;
+      width: 100%;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; }
+      .modal { position: static; background: none; padding: 0; }
+      .modal-content { box-shadow: none; border: 1px solid #cbd5e1; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN LOCK SCREEN -->
+  <section id="login-screen" class="login-wrapper">
+    <div class="login-card">
+      <div class="login-banner">
+        <button type="button" class="login-theme-btn" id="login-theme-toggle" onclick="toggleTheme()" title="Switch Light/Dark Mode">🌙</button>
+        <div class="login-logo">PG</div>
+        <h2 id="login-pg-title">ApnaPG</h2>
+        <p>Smart Rent & PG Management</p>
+        <span id="cloud-status-pill" class="sync-pill">Connecting...</span>
+      </div>
+      <form id="login-form" class="login-body">
+        <div id="login-error" class="login-error hidden">Invalid Username or Password!</div>
+        <div>
+          <label style="font-size:0.78rem; font-weight:700; color:var(--muted); display:block; margin-bottom:5px;">Website Username</label>
+          <input type="text" id="login-username" placeholder="Enter Username (ApnaPG)" required />
+        </div>
+        <div>
+          <label style="font-size:0.78rem; font-weight:700; color:var(--muted); display:block; margin-bottom:5px;">Your Personal Password</label>
+          <input type="password" id="login-password" placeholder="Enter Owner or Your Student Password" required />
+        </div>
+        <button type="submit" class="btn-primary" style="margin-top:4px;">Unlock Portal</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- MAIN APP (HIDDEN UNTIL LOGIN) -->
+  <div id="app-shell" class="hidden">
+    <header class="topbar no-print">
+      <div class="brand">
+        <div class="brand-icon">PG</div>
+        <div>
+          <h1 id="header-pg-name">ApnaPG</h1>
+          <p class="subtitle" id="header-role-sub">Smart Rent & PG Management</p>
+        </div>
+      </div>
+      <div class="nav-controls">
+        <button class="theme-btn" id="theme-toggle" onclick="toggleTheme()" title="Switch Light/Dark Mode">🌙</button>
+        <button class="logout-btn" onclick="logoutUser()" title="Lock & Logout">Logout</button>
+      </div>
+    </header>
+
+    <!-- OWNER VIEW -->
+    <main id="owner-view" class="container hidden no-print">
+      <section class="stats-grid-3">
+        <div class="card stat stat-total">
+          <span>Total Students</span>
+          <h2 id="total-students" class="c-indigo">0</h2>
+        </div>
+        <div class="card stat stat-paid">
+          <span>Paid (<span id="paid-count">0</span>)</span>
+          <h2 id="total-collected" class="c-green">₹0</h2>
+        </div>
+        <div class="card stat stat-pending">
+          <span>Pending (<span id="pending-count">0</span>)</span>
+          <h2 id="total-pending" class="c-red">₹0</h2>
+        </div>
+      </section>
+
+      <!-- OWNER UPI, PG & PASSWORD SETTINGS -->
+      <section class="card">
+        <div class="section-header" style="margin-bottom:10px;">
+          <h3>⚙️ PG, UPI & Owner Password</h3>
+          <span id="upi-status-badge" class="badge-info">Not Configured</span>
+        </div>
+        <form id="settings-form" class="form-grid">
+          <div class="row-2">
+            <input type="text" id="cfg-pg-name" placeholder="PG / Hostel Name" required />
+            <input type="text" id="cfg-upi-id" placeholder="Owner UPI ID (e.g. name@okicici)" required />
+          </div>
+          <div class="row-2">
+            <input type="text" id="cfg-owner-pass" placeholder="Owner Login Password" required />
+            <button type="submit" class="btn-sm btn-pdf" style="height:43px;">Save Settings</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <h3>✨ Add New Student</h3>
+        <form id="student-form" class="form-grid">
+          <div class="row-2">
+            <input type="text" id="s-name" placeholder="Student Name" required />
+            <input type="text" id="s-room" placeholder="Room No (e.g. 101)" required />
+          </div>
+          <div class="row-2">
+            <input type="tel" id="s-phone" placeholder="WhatsApp No (91...)" required />
+            <input type="date" id="s-joining" title="Joining Date" required />
+          </div>
+          <div class="row-2">
+            <input type="number" id="s-rent" placeholder="Monthly Rent (₹)" required />
+            <input type="number" id="s-deposit-amt" placeholder="Deposit Amount (₹)" required />
+          </div>
+          <div class="row-2">
+            <select id="s-deposit">
+              <option value="Paid">Deposit Status: Paid</option>
+              <option value="Pending">Deposit Status: Pending</option>
+            </select>
+            <input type="text" id="s-password" placeholder="Set Student Password" required />
+          </div>
+          <button type="submit" class="btn-primary">+ Add Student & Create Login</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="section-header">
+          <h3>📋 Student Records</h3>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <span class="badge-info">Due: 10th</span>
+            <button class="btn-sm btn-outline" onclick="resetNewMonth()" title="Start New Month">New Month</button>
+          </div>
+        </div>
+        <div class="filter-row">
+          <input type="text" id="search-input" placeholder="Search name or room..." oninput="renderOwnerDashboard()" />
+          <select id="status-filter" onchange="renderOwnerDashboard()">
+            <option value="ALL">All Status</option>
+            <option value="Pending">Pending / Overdue</option>
+            <option value="Paid">Paid</option>
+          </select>
+        </div>
+        <div id="student-list" class="list-container"></div>
+      </section>
+
+      <section class="card">
+        <h3>🛠️ Maintenance Complaints</h3>
+        <div id="owner-complaints" class="list-container"></div>
+      </section>
+    </main>
+
+    <!-- STUDENT PERSONAL VIEW -->
+    <main id="student-view" class="container hidden no-print">
+      <section id="student-portal-details" class="card"></section>
+
+      <!-- STUDENT PERSONAL PASSWORD CHANGE -->
+      <section class="card">
+        <h3>🔐 Change Your Password</h3>
+        <form id="student-pass-form" class="row-2">
+          <input type="text" id="new-student-pass" placeholder="Enter new password" required />
+          <button type="submit" class="btn-sm btn-pdf" style="height:43px;">Update Password</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h3>🛠️ Raise a Complaint / Maintenance</h3>
+        <form id="complaint-form" class="form-grid">
+          <select id="c-category">
+            <option value="Wi-Fi">Wi-Fi Issue</option>
+            <option value="Electrical / Fan">Electrical / Fan</option>
+            <option value="Water / Plumbing">Water / Plumbing</option>
+            <option value="Cleaning / Other">Cleaning / Other</option>
+          </select>
+          <input type="text" id="c-desc" placeholder="Describe issue (e.g. Room 101 fan slow)" required />
+          <button type="submit" class="btn-primary">Submit Ticket</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h3>📌 Your Complaint History</h3>
+        <div id="student-complaints" class="list-container"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- RECEIPT MODAL -->
+  <div id="receipt-modal" class="modal hidden">
+    <div class="modal-content" id="receipt-box"></div>
+  </div>
+
+  <!-- FIREBASE REAL-TIME CLOUD SYNC + APP LOGIC -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyC6r9Hf3DKGbg_glwAMu75ZFL5jlxYBeJ8",
+      authDomain: "apna-pg123.firebaseapp.com",
+      projectId: "apna-pg123",
+      storageBucket: "apna-pg123.firebasestorage.app",
+      messagingSenderId: "759370504976",
+      appId: "1:759370504976:web:6493ebef1d5a02a90a6395",
+      measurementId: "G-T1LN8TLHML"
+    };
+
+    const COMMON_USERNAME = "ApnaPG";
+    const ONE_DAY_MS = 24 * 60 * 60 * 1000;
+
+    let pgConfig = JSON.parse(localStorage.getItem("pg_cloud_config")) || {
+      pgName: "ApnaPG",
+      upiId: "",
+      ownerPass: "owner123"
+    };
+    let students = JSON.parse(localStorage.getItem("pg_cloud_students")) || [];
+    let complaints = JSON.parse(localStorage.getItem("pg_cloud_complaints")) || [];
+
+    let db = null;
+    let isCloudActive = false;
+    const isFirebaseConfigured = FIREBASE_CONFIG.apiKey && !FIREBASE_CONFIG.apiKey.includes("PASTE_");
+
+    const syncPill = document.getElementById("cloud-status-pill");
+    if (isFirebaseConfigured) {
+      try {
+        const app = initializeApp(FIREBASE_CONFIG);
+        db = getFirestore(app);
+        isCloudActive = true;
+        syncPill.innerText = "🟢 Live Cloud Sync Active";
+
+        onSnapshot(doc(db, "pg_app", "main_data"), (snap) => {
+          if (snap.exists()) {
+            const data = snap.data();
+            if (data.pgConfig) pgConfig = data.pgConfig;
+            if (data.students) students = data.students;
+            if (data.complaints) complaints = data.complaints;
+
+            localStorage.setItem("pg_cloud_config", JSON.stringify(pgConfig));
+            localStorage.setItem("pg_cloud_students", JSON.stringify(students));
+            localStorage.setItem("pg_cloud_complaints", JSON.stringify(complaints));
+
+            refreshActiveScreen();
+          }
+        });
+      } catch (err) {
+        console.error("Firebase init error:", err);
+        syncPill.innerText = "🟡 Local Mode";
+      }
+    } else {
+      syncPill.innerText = "🟡 Local Mode";
+    }
+
+    async function saveAllData() {
+      localStorage.setItem("pg_cloud_config", JSON.stringify(pgConfig));
+      localStorage.setItem("pg_cloud_students", JSON.stringify(students));
+      localStorage.setItem("pg_cloud_complaints", JSON.stringify(complaints));
+
+      if (isCloudActive && db) {
+        try {
+          await setDoc(doc(db, "pg_app", "main_data"), {
+            pgConfig,
+            students,
+            complaints,
+            updatedAt: Date.now()
+          });
+        } catch (err) {
+          console.error("Cloud sync failed:", err);
+        }
+      }
+    }
+
+    // Light / Dark Mode Handling
+    function applySavedTheme() {
+      const isDark = localStorage.getItem("pg_theme") === "dark";
+      document.body.classList.toggle("dark", isDark);
+      const icon = isDark ? "☀️" : "🌙";
+      const mainBtn = document.getElementById("theme-toggle");
+      const loginBtn = document.getElementById("login-theme-toggle");
+      if (mainBtn) mainBtn.innerText = icon;
+      if (loginBtn) loginBtn.innerText = icon;
+    }
+    applySavedTheme();
+
+    window.toggleTheme = function() {
+      const isDark = document.body.classList.toggle("dark");
+      localStorage.setItem("pg_theme", isDark ? "dark" : "light");
+      const icon = isDark ? "☀️" : "🌙";
+      const mainBtn = document.getElementById("theme-toggle");
+      const loginBtn = document.getElementById("login-theme-toggle");
+      if (mainBtn) mainBtn.innerText = icon;
+      if (loginBtn) loginBtn.innerText = icon;
+    };
+
+    // Login Handler
+    document.getElementById("login-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const enteredUser = document.getElementById("login-username").value.trim().toLowerCase();
+      const enteredPass = document.getElementById("login-password").value.trim();
+      const errBox = document.getElementById("login-error");
+
+      const validUser = enteredUser === COMMON_USERNAME.toLowerCase() || enteredUser === (pgConfig.pgName || "").toLowerCase();
+      if (!validUser) {
+        errBox.innerText = "Invalid Website Username!";
+        errBox.classList.remove("hidden");
+        return;
+      }
+
+      if (enteredPass === (pgConfig.ownerPass || "owner123")) {
+        sessionStorage.setItem("pg_session", JSON.stringify({ role: "owner" }));
+        errBox.classList.add("hidden");
+        openPortal();
+        return;
+      }
+
+      const matchedStudent = students.find(s => s.password && s.password === enteredPass);
+      if (matchedStudent) {
+        sessionStorage.setItem("pg_session", JSON.stringify({ role: "student", studentId: matchedStudent.id }));
+        errBox.classList.add("hidden");
+        openPortal();
+        return;
+      }
+
+      errBox.innerText = "Incorrect Password! Try again.";
+      errBox.classList.remove("hidden");
+    });
+
+    function openPortal() {
+      const session = JSON.parse(sessionStorage.getItem("pg_session") || "null");
+      if (!session) return;
+
+      document.getElementById("login-screen").classList.add("hidden");
+      document.getElementById("app-shell").classList.remove("hidden");
+      document.getElementById("header-pg-name").innerText = pgConfig.pgName || "ApnaPG";
+
+      if (session.role === "owner") {
+        document.getElementById("header-role-sub").innerText = "Owner Admin Portal";
+        document.getElementById("owner-view").classList.remove("hidden");
+        document.getElementById("student-view").classList.add("hidden");
+        renderOwnerDashboard();
+      } else {
+        document.getElementById("header-role-sub").innerText = "Personal Student Portal";
+        document.getElementById("owner-view").classList.add("hidden");
+        document.getElementById("student-view").classList.remove("hidden");
+        renderStudentPortal();
+      }
+    }
+
+    function refreshActiveScreen() {
+      document.getElementById("login-pg-title").innerText = pgConfig.pgName || "ApnaPG";
+      const session = JSON.parse(sessionStorage.getItem("pg_session") || "null");
+      if (!session) return;
+      document.getElementById("header-pg-name").innerText = pgConfig.pgName || "ApnaPG";
+      if (session.role === "owner") renderOwnerDashboard();
+      else renderStudentPortal();
+    }
+
+    window.logoutUser = function() {
+      sessionStorage.removeItem("pg_session");
+      document.getElementById("login-password").value = "";
+      document.getElementById("app-shell").classList.add("hidden");
+      document.getElementById("login-screen").classList.remove("hidden");
+    };
+
+    function cleanupResolvedComplaints() {
+      const now = Date.now();
+      const beforeCount = complaints.length;
+      complaints = complaints.filter(c => {
+        if (c.status === "Resolved" && c.resolvedAt) {
+          return (now - c.resolvedAt) < ONE_DAY_MS;
+        }
+        return true;
+      });
+      if (complaints.length !== beforeCount) {
+        saveAllData();
+      }
+    }
+
+    function getRentStatus(student) {
+      if (student.status === "Paid") return "Paid";
+      const today = new Date().getDate();
+      return today > 10 ? "Overdue" : "Pending";
+    }
+
+    function loadSettingsUI() {
+      document.getElementById("header-pg-name").innerText = pgConfig.pgName || "ApnaPG";
+      document.getElementById("cfg-pg-name").value = pgConfig.pgName || "ApnaPG";
+      document.getElementById("cfg-upi-id").value = pgConfig.upiId || "";
+      document.getElementById("cfg-owner-pass").value = pgConfig.ownerPass || "owner123";
+
+      const badge = document.getElementById("upi-status-badge");
+      if (pgConfig.upiId && pgConfig.upiId.includes("@")) {
+        badge.innerText = `UPI Active: ${pgConfig.upiId}`;
+        badge.style.background = "#d1fae5";
+        badge.style.color = "#065f46";
+      } else {
+        badge.innerText = "Add Real UPI ID";
+        badge.style.background = "#fef3c7";
+        badge.style.color = "#92400e";
+      }
+    }
+
+    document.getElementById("settings-form").addEventListener("submit", async e => {
+      e.preventDefault();
+      const nameVal = document.getElementById("cfg-pg-name").value.trim();
+      const upiVal = document.getElementById("cfg-upi-id").value.trim();
+      const passVal = document.getElementById("cfg-owner-pass").value.trim();
+
+      if (!upiVal.includes("@")) {
+        alert("Please enter a valid UPI ID (e.g., 9876543210@ybl or name@okicici).");
+        return;
+      }
+      if (passVal.length < 4) {
+        alert("Owner password must be at least 4 characters.");
+        return;
+      }
+
+      pgConfig = { pgName: nameVal || "ApnaPG", upiId: upiVal, ownerPass: passVal };
+      await saveAllData();
+      loadSettingsUI();
+      renderOwnerDashboard();
+      alert("PG, UPI & Owner Password saved!");
+    });
+
+    window.renderOwnerDashboard = function() {
+      loadSettingsUI();
+      cleanupResolvedComplaints();
+      const list = document.getElementById("student-list");
+      const query = (document.getElementById("search-input").value || "").toLowerCase();
+      const filter = document.getElementById("status-filter").value || "ALL";
+
+      list.innerHTML = "";
+      let collected = 0, pending = 0, paidCount = 0, pendingCount = 0;
+
+      const activeUpi = pgConfig.upiId || "pgowner@upi";
+      const activePgName = pgConfig.pgName || "ApnaPG";
+
+      students.forEach(s => {
+        const currentStatus = getRentStatus(s);
+        if (currentStatus === "Paid") {
+          collected += Number(s.rent);
+          paidCount++;
+        } else {
+          pending += Number(s.rent);
+          pendingCount++;
+        }
+
+        const matchesSearch = s.name.toLowerCase().includes(query) || s.room.toLowerCase().includes(query);
+        const matchesFilter = filter === "ALL" || (filter === "Paid" && currentStatus === "Paid") || (filter === "Pending" && currentStatus !== "Paid");
+        if (!matchesSearch || !matchesFilter) return;
+
+        const badgeClass = currentStatus === "Paid" ? "badge-paid" : (currentStatus === "Overdue" ? "badge-overdue" : "badge-pending");
+        const upiLink = `upi://pay?pa=${encodeURIComponent(activeUpi)}&pn=${encodeURIComponent(activePgName)}&am=${s.rent}&cu=INR`;
+        const waMsg = encodeURIComponent(
+          `Hi ${s.name}, your ${activePgName} rent of ₹${s.rent} (${currentStatus}) is due.\n\nLogin Username: ${COMMON_USERNAME}\nYour Password: ${s.password}\nUPI ID: ${activeUpi}\nPay Direct: ${upiLink}`
+        );
+
+        list.innerHTML += `
+          <div class="item-card">
+            <div class="item-top">
+              <div>
+                <strong>${s.name}</strong><span class="room-pill">Room ${s.room}</span><span class="pass-pill">🔑 ${s.password || "N/A"}</span>
+                <div class="meta-text">
+                  Mob: ${s.phone} • Joined: ${s.joiningDate || "N/A"}<br/>
+                  Rent: <strong>₹${s.rent}</strong> ${s.paymentMode ? `(${s.paymentMode})` : ""} • Deposit: ₹${s.depositAmt || 0} (<strong>${s.deposit}</strong>)
+                </div>
+              </div>
+              <span class="badge ${badgeClass}">${currentStatus}</span>
+            </div>
+            <div class="actions">
+              ${currentStatus !== "Paid"
+                ? `<select id="mode-${s.id}" class="mode-select">
+                     <option value="UPI">UPI</option>
+                     <option value="Cash">Cash</option>
+                   </select>
+                   <button class="btn-sm btn-success" onclick="markPaid(${s.id})">Mark Paid</button>
+                   <a href="https://wa.me/${s.phone}?text=${waMsg}" target="_blank" class="btn-sm btn-wa" style="text-decoration:none">WhatsApp Reminder</a>`
+                : `<button class="btn-sm btn-pdf" onclick="openReceipt(${s.id})">PDF / Receipt</button>`
+              }
+              ${s.deposit === "Pending"
+                ? `<button class="btn-sm btn-outline" onclick="markDepositPaid(${s.id})">Mark Deposit Paid</button>`
+                : ""
+              }
+              <button class="btn-sm btn-danger" onclick="deleteStudent(${s.id})">Delete</button>
+            </div>
+          </div>
+        `;
+      });
+
+      if (list.innerHTML === "") {
+        list.innerHTML = `<div class="empty-state">No student records yet. Add a student using the form above!</div>`;
+      }
+
+      document.getElementById("total-students").innerText = students.length;
+      document.getElementById("paid-count").innerText = paidCount;
+      document.getElementById("pending-count").innerText = pendingCount;
+      document.getElementById("total-collected").innerText = `₹${collected}`;
+      document.getElementById("total-pending").innerText = `₹${pending}`;
+      renderOwnerComplaints();
+    };
+
+    document.getElementById("student-form").addEventListener("submit", async e => {
+      e.preventDefault();
+      const passInput = document.getElementById("s-password").value.trim();
+
+      if (passInput === pgConfig.ownerPass || students.some(s => s.password === passInput)) {
+        alert("This password is already in use! Please assign a unique password for this student.");
+        return;
+      }
+
+      students.push({
+        id: Date.now(),
+        name: document.getElementById("s-name").value.trim(),
+        room: document.getElementById("s-room").value.trim(),
+        phone: document.getElementById("s-phone").value.trim(),
+        joiningDate: document.getElementById("s-joining").value,
+        rent: Number(document.getElementById("s-rent").value),
+        depositAmt: Number(document.getElementById("s-deposit-amt").value),
+        deposit: document.getElementById("s-deposit").value,
+        password: passInput,
+        status: "Pending",
+        paymentMode: "",
+        paidDate: ""
+      });
+      await saveAllData();
+      e.target.reset();
+      renderOwnerDashboard();
+    });
+
+    window.markPaid = async function(id) {
+      const s = students.find(x => x.id === id);
+      const modeEl = document.getElementById(`mode-${id}`);
+      if (s) {
+        s.status = "Paid";
+        s.paymentMode = modeEl ? modeEl.value : "UPI";
+        s.paidDate = new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+        await saveAllData();
+        renderOwnerDashboard();
+        openReceipt(id);
+      }
+    };
+
+    window.markDepositPaid = async function(id) {
+      const s = students.find(x => x.id === id);
+      if (s) {
+        s.deposit = "Paid";
+        await saveAllData();
+        renderOwnerDashboard();
+      }
+    };
+
+    window.deleteStudent = async function(id) {
+      if (confirm("Are you sure you want to delete this student record?")) {
+        students = students.filter(x => x.id !== id);
+        await saveAllData();
+        renderOwnerDashboard();
+      }
+    };
+
+    window.resetNewMonth = async function() {
+      if (students.length === 0) return;
+      if (confirm("Start a new month? All students' monthly rent status will be reset to Pending.")) {
+        students.forEach(s => {
+          s.status = "Pending";
+          s.paymentMode = "";
+          s.paidDate = "";
+        });
+        await saveAllData();
+        renderOwnerDashboard();
+      }
+    };
+
+    window.openReceipt = function(id) {
+      const s = students.find(x => x.id === id);
+      if (!s) return;
+      const activePgName = pgConfig.pgName || "ApnaPG";
+      const receiptId = `PG-${String(s.id).slice(-4)}`;
+      const receiptText = encodeURIComponent(
+        `*${activePgName} - RENT RECEIPT*\nReceipt No: ${receiptId}\nName: ${s.name}\nRoom: ${s.room}\nAmount Paid: ₹${s.rent} (${s.paymentMode || "UPI"})\nDeposit: ₹${s.depositAmt || 0} (${s.deposit})\nDate: ${s.paidDate}\nStatus: PAID ✅`
+      );
+
+      document.getElementById("receipt-box").innerHTML = `
+        <div style="background:linear-gradient(135deg,#312e81,#4f46e5); color:#fff; padding:14px; border-radius:10px; text-align:center; margin-bottom:14px;">
+          <h2 style="font-size:1.15rem; font-weight:800;">${activePgName}</h2>
+          <p style="font-size:0.78rem; color:#c7d2fe;">Official Digital Rent Receipt • #${receiptId}</p>
+        </div>
+        <div style="text-align:left; font-size:0.9rem; line-height:1.95; border-bottom:1px dashed #94a3b8; padding-bottom:12px; margin-bottom:16px;">
+          <div><strong>Student Name:</strong> ${s.name}</div>
+          <div><strong>Room Number:</strong> ${s.room}</div>
+          <div><strong>Joining Date:</strong> ${s.joiningDate || "N/A"}</div>
+          <div><strong>Rent Paid:</strong> ₹${s.rent} (${s.paymentMode || "UPI"})</div>
+          <div><strong>Security Deposit:</strong> ₹${s.depositAmt || 0} (${s.deposit})</div>
+          <div><strong>Payment Date:</strong> ${s.paidDate}</div>
+          <div><strong>Status:</strong> <span style="color:#059669; font-weight:800;">PAID</span></div>
+        </div>
+        <div class="actions no-print" style="justify-content:center;">
+          <button class="btn-sm btn-pdf" onclick="window.print()">Download / Print PDF</button>
+          <a href="https://wa.me/${s.phone}?text=${receiptText}" target="_blank" class="btn-sm btn-wa" style="text-decoration:none">Share on WhatsApp</a>
+          <button class="btn-sm btn-outline" onclick="closeReceipt()">Close</button>
+        </div>
+      `;
+      document.getElementById("receipt-modal").classList.remove("hidden");
+    };
+
+    window.closeReceipt = function() {
+      document.getElementById("receipt-modal").classList.add("hidden");
+    };
+
+    window.copyUpiId = function(upi) {
+      navigator.clipboard.writeText(upi).then(() => {
+        alert(`UPI ID copied: ${upi}`);
+      });
+    };
+
+    function renderStudentPortal() {
+      cleanupResolvedComplaints();
+      const session = JSON.parse(sessionStorage.getItem("pg_session") || "null");
+      if (!session || session.role !== "student") return;
+
+      const s = students.find(x => x.id === session.studentId);
+      if (!s) {
+        alert("Your student record was removed by the owner.");
+        logoutUser();
+        return;
+      }
+
+      const status = getRentStatus(s);
+      const activeUpi = pgConfig.upiId || "";
+      const activePgName = pgConfig.pgName || "ApnaPG";
+      const upiLink = `upi://pay?pa=${encodeURIComponent(activeUpi)}&pn=${encodeURIComponent(activePgName)}&am=${s.rent}&cu=INR`;
+      const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(upiLink)}`;
+
+      document.getElementById("student-portal-details").innerHTML = `
+        <div class="item-top">
+          <div>
+            <strong>Welcome, ${s.name}</strong><span class="room-pill">Room ${s.room}</span>
+            <div class="meta-text">
+              Joined: ${s.joiningDate || "N/A"}<br/>
+              Deposit: ₹${s.depositAmt || 0} (<strong>${s.deposit}</strong>)
+            </div>
+          </div>
+          <span class="badge ${status === 'Paid' ? 'badge-paid' : 'badge-overdue'}">${status}</span>
+        </div>
+        ${status !== "Paid" ? (
+          activeUpi ? `
+            <div class="qr-box">
+              <p style="font-size:0.86rem;">Scan QR or pay <strong>₹${s.rent}</strong> via any UPI app</p>
+              <img src="${qrUrl}" alt="UPI QR Code" />
+              <div>
+                <span class="upi-chip">UPI: ${activeUpi}</span>
+                <button class="btn-sm btn-outline" style="margin-left:4px;" onclick="copyUpiId('${activeUpi}')">Copy</button>
+              </div>
+              <a href="${upiLink}" class="btn-primary" style="display:inline-block; text-decoration:none; margin-top:12px;">Pay via UPI App</a>
+            </div>
+          ` : `
+            <div class="qr-box">
+              <p style="font-size:0.86rem; color:#e11d48; font-weight:600;">Owner has not added their UPI ID yet. Please ask the owner to update PG & Payment Setup.</p>
+            </div>
+          `
+        ) : `
+          <div style="margin-top:12px;">
+            <p style="color:#059669; font-size:0.9rem; font-weight:600; margin-bottom:10px;">Rent paid on ${s.paidDate} via ${s.paymentMode || "UPI"}.</p>
+            <button class="btn-sm btn-pdf" onclick="openReceipt(${s.id})">Download / View PDF Receipt</button>
+          </div>
+        `}
+      `;
+
+      renderStudentComplaints(s.id);
+    }
+
+    document.getElementById("student-pass-form").addEventListener("submit", async e => {
+      e.preventDefault();
+      const session = JSON.parse(sessionStorage.getItem("pg_session") || "null");
+      if (!session || session.role !== "student") return;
+
+      const newPass = document.getElementById("new-student-pass").value.trim();
+      if (newPass.length < 4) {
+        alert("Password must be at least 4 characters.");
+        return;
+      }
+      if (newPass === pgConfig.ownerPass || students.some(x => x.id !== session.studentId && x.password === newPass)) {
+        alert("This password is not available. Please choose a different personal password.");
+        return;
+      }
+
+      const s = students.find(x => x.id === session.studentId);
+      if (s) {
+        s.password = newPass;
+        await saveAllData();
+        e.target.reset();
+        alert("Your personal password has been updated!");
+      }
+    });
+
+    document.getElementById("complaint-form").addEventListener("submit", async e => {
+      e.preventDefault();
+      const session = JSON.parse(sessionStorage.getItem("pg_session") || "null");
+      if (!session || session.role !== "student") return;
+
+      const s = students.find(x => x.id === session.studentId);
+      if (!s) return;
+
+      complaints.unshift({
+        id: Date.now(),
+        studentId: s.id,
+        studentName: s.name,
+        room: s.room,
+        category: document.getElementById("c-category").value,
+        desc: document.getElementById("c-desc").value.trim(),
+        status: "Open",
+        resolvedAt: null
+      });
+      await saveAllData();
+      e.target.reset();
+      renderStudentComplaints(s.id);
+    });
+
+    function getRemainingHoursText(resolvedAt) {
+      if (!resolvedAt) return "Auto-clears in 24h";
+      const hrsLeft = Math.max(1, Math.ceil((ONE_DAY_MS - (Date.now() - resolvedAt)) / (60 * 60 * 1000)));
+      return `Auto-clears in ~${hrsLeft}h`;
+    }
+
+    function renderOwnerComplaints() {
+      const box = document.getElementById("owner-complaints");
+      if (complaints.length === 0) {
+        box.innerHTML = `<div class="empty-state">No complaints yet.</div>`;
+        return;
+      }
+      box.innerHTML = complaints.map(c => `
+        <div class="item-card">
+          <div class="item-top">
+            <div><strong>${c.category}</strong><span class="room-pill">Room ${c.room}</span></div>
+            <span class="badge ${c.status === 'Resolved' ? 'badge-paid' : 'badge-pending'}">${c.status}</span>
+          </div>
+          <p style="font-size:0.85rem;">${c.desc} <small style="color:var(--muted);">(${c.studentName})</small></p>
+          ${c.status === "Open"
+            ? `<button class="btn-sm btn-success" style="width:fit-content;" onclick="resolveComplaint(${c.id})">Mark Resolved</button>`
+            : `<small style="color:#059669; font-weight:600;">✓ Resolved • ${getRemainingHoursText(c.resolvedAt)}</small>`
+          }
+        </div>
+      `).join("");
+    }
+
+    function renderStudentComplaints(studentId) {
+      const box = document.getElementById("student-complaints");
+      const myComplaints = complaints.filter(c => c.studentId === studentId);
+      if (myComplaints.length === 0) {
+        box.innerHTML = `<div class="empty-state">You have not raised any tickets yet.</div>`;
+        return;
+      }
+      box.innerHTML = myComplaints.map(c => `
+        <div class="item-card">
+          <div class="item-top">
+            <strong>${c.category}</strong>
+            <span class="badge ${c.status === 'Resolved' ? 'badge-paid' : 'badge-pending'}">${c.status}</span>
+          </div>
+          <p style="font-size:0.85rem;">${c.desc}</p>
+          ${c.status === "Resolved"
+            ? `<small style="color:#059669; font-weight:600;">✓ Issue fixed by Owner • ${getRemainingHoursText(c.resolvedAt)}</small>`
+            : ""
+          }
+        </div>
+      `).join("");
+    }
+
+    window.resolveComplaint = async function(id) {
+      const c = complaints.find(x => x.id === id);
+      if (c) {
+        c.status = "Resolved";
+        c.resolvedAt = Date.now();
+        await saveAllData();
+        renderOwnerDashboard();
+      }
+    };
+
+    document.getElementById("login-pg-title").innerText = pgConfig.pgName || "ApnaPG";
+    if (sessionStorage.getItem("pg_session")) {
+      openPortal();
+    }
+  </script>
+</body>
+</html>
