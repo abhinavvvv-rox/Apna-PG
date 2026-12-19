@@ -489,7 +489,7 @@
             <input type="text" id="s-room" placeholder="Room No (e.g. 101)" required />
           </div>
           <div class="row-2">
-            <input type="tel" id="s-phone" placeholder="WhatsApp/Call No (91...)" required />
+            <input type="tel" id="s-phone" placeholder="10-digit Mobile No (Auto +91)" required />
             <input type="date" id="s-joining" title="Joining Date" required />
           </div>
           <div class="row-2">
@@ -573,7 +573,7 @@
     <div class="modal-content" id="receipt-box"></div>
   </div>
 
-  <!-- FIREBASE REAL-TIME CLOUD SYNC + SHA-256 ENCRYPTED AUTH + SMART CALL SCHEDULE -->
+  <!-- FIREBASE REAL-TIME CLOUD SYNC + SHA-256 AUTH + AUTO +91 + SMART CALL SCHEDULE -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -591,6 +591,13 @@
     const COMMON_USERNAME = "ApnaPG";
     const ONE_DAY_MS = 24 * 60 * 60 * 1000;
     const CALL_SCHEDULE_DAYS = [4, 6, 8, 10]; // Alternate days from 4th to 10th
+
+    // Auto India (+91) phone formatter
+    function formatIndiaPhone(phone) {
+      const digits = String(phone || "").replace(/\D/g, "");
+      if (digits.length === 10) return `91${digits}`;
+      return digits;
+    }
 
     function getTodayIso() {
       const d = new Date();
@@ -884,7 +891,6 @@
       alert("PG & UPI settings saved securely!");
     });
 
-    // Log Call Outcome (Picked Up / No Answer)
     window.logCallStatus = async function(id, outcome) {
       const s = students.find(x => x.id === id);
       if (!s) return;
@@ -935,8 +941,8 @@
           `Hi ${s.name}, your ${activePgName} rent of ₹${s.rent} (${currentStatus}) is due.\n\nLogin Username: ${COMMON_USERNAME}\nUse your private password to check QR & receipt.\nUPI ID: ${activeUpi}\nPay Direct: ${upiLink}`
         );
 
-        const cleanPhone = String(s.phone || "").replace(/[^\d+]/g, "");
-        const telHref = cleanPhone.startsWith("+") ? `tel:${cleanPhone}` : `tel:+${cleanPhone}`;
+        const waPhone = formatIndiaPhone(s.phone);
+        const telHref = `tel:+${waPhone}`;
 
         list.innerHTML += `
           <div class="item-card">
@@ -944,7 +950,7 @@
               <div>
                 <strong>${s.name}</strong><span class="room-pill">Room ${s.room}</span><span class="enc-pill">🔒 Private Pass</span>
                 <div class="meta-text">
-                  Mob: ${s.phone} • Joined: ${s.joiningDate || "N/A"}<br/>
+                  Mob: +${waPhone} • Joined: ${s.joiningDate || "N/A"}<br/>
                   Rent: <strong>₹${s.rent}</strong> ${s.paymentMode ? `(${s.paymentMode})` : ""} • Deposit: ₹${s.depositAmt || 0} (<strong>${s.deposit}</strong>)
                 </div>
                 ${currentStatus !== "Paid" ? `
@@ -973,7 +979,7 @@
                      <option value="Cash">Cash</option>
                    </select>
                    <button class="btn-sm btn-success" onclick="markPaid(${s.id})">Mark Paid</button>
-                   <a href="https://wa.me/${s.phone}?text=${waMsg}" target="_blank" class="btn-sm btn-wa" style="text-decoration:none">WhatsApp Reminder</a>`
+                   <a href="https://wa.me/${waPhone}?text=${waMsg}" target="_blank" class="btn-sm btn-wa" style="text-decoration:none">WhatsApp Reminder</a>`
                 : `<button class="btn-sm btn-pdf" onclick="openReceipt(${s.id})">PDF / Receipt</button>`
               }
               ${s.deposit === "Pending"
@@ -1002,7 +1008,12 @@
     document.getElementById("student-form").addEventListener("submit", async e => {
       e.preventDefault();
       const passInput = document.getElementById("s-password").value.trim();
+      const formattedPhone = formatIndiaPhone(document.getElementById("s-phone").value.trim());
 
+      if (formattedPhone.length < 10) {
+        alert("Please enter a valid 10-digit mobile number.");
+        return;
+      }
       if (passInput.length < 4) {
         alert("Password must be at least 4 characters.");
         return;
@@ -1018,7 +1029,7 @@
         id: Date.now(),
         name: document.getElementById("s-name").value.trim(),
         room: document.getElementById("s-room").value.trim(),
-        phone: document.getElementById("s-phone").value.trim(),
+        phone: formattedPhone,
         joiningDate: document.getElementById("s-joining").value,
         rent: Number(document.getElementById("s-rent").value),
         depositAmt: Number(document.getElementById("s-deposit-amt").value),
@@ -1106,6 +1117,7 @@
       if (!s) return;
       const activePgName = pgConfig.pgName || "ApnaPG";
       const receiptId = `PG-${String(s.id).slice(-4)}`;
+      const waPhone = formatIndiaPhone(s.phone);
       const receiptText = encodeURIComponent(
         `*${activePgName} - RENT RECEIPT*\nReceipt No: ${receiptId}\nName: ${s.name}\nRoom: ${s.room}\nAmount Paid: ₹${s.rent} (${s.paymentMode || "UPI"})\nDeposit: ₹${s.depositAmt || 0} (${s.deposit})\nDate: ${s.paidDate}\nStatus: PAID ✅`
       );
@@ -1126,7 +1138,7 @@
         </div>
         <div class="actions no-print" style="justify-content:center;">
           <button class="btn-sm btn-pdf" onclick="window.print()">Download / Print PDF</button>
-          <a href="https://wa.me/${s.phone}?text=${receiptText}" target="_blank" class="btn-sm btn-wa" style="text-decoration:none">Share on WhatsApp</a>
+          <a href="https://wa.me/${waPhone}?text=${receiptText}" target="_blank" class="btn-sm btn-wa" style="text-decoration:none">Share on WhatsApp</a>
           <button class="btn-sm btn-outline" onclick="closeReceipt()">Close</button>
         </div>
       `;
