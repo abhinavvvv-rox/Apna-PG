@@ -9,39 +9,55 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #eef2ff;
-      --bg-gradient: radial-gradient(circle at top left, #e0e7ff 0%, #f8fafc 45%, #f0fdf4 100%);
-      --card: #ffffff;
-      --card-border: rgba(99, 102, 241, 0.12);
+      --bg: #f1f5f9;
+      --bg-mesh:
+        radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.22) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(16, 185, 129, 0.16) 0px, transparent 48%),
+        radial-gradient(at 50% 100%, rgba(139, 92, 246, 0.14) 0px, transparent 55%),
+        linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+      --dot-color: rgba(79, 70, 229, 0.11);
+      --card: rgba(255, 255, 255, 0.84);
+      --card-border: rgba(255, 255, 255, 0.78);
+      --inner-border: rgba(99, 102, 241, 0.13);
       --text: #0f172a;
       --muted: #64748b;
-      --input-bg: #f8fafc;
+      --input-bg: rgba(248, 250, 252, 0.92);
       --input-border: #cbd5e1;
-      --item-bg: #ffffff;
-      --shadow: 0 10px 25px -5px rgba(30, 41, 59, 0.06), 0 4px 10px -6px rgba(30, 41, 59, 0.04);
+      --item-bg: rgba(255, 255, 255, 0.92);
+      --shadow: 0 12px 32px -8px rgba(30, 41, 59, 0.08), 0 4px 12px -4px rgba(79, 70, 229, 0.06);
     }
 
     body.dark {
-      --bg: #0b1120;
-      --bg-gradient: radial-gradient(circle at top left, #1e1b4b 0%, #0b1120 55%, #064e3b 140%);
-      --card: #111827;
-      --card-border: rgba(129, 140, 248, 0.18);
+      --bg: #070b14;
+      --bg-mesh:
+        radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.28) 0px, transparent 50%),
+        radial-gradient(at 100% 10%, rgba(16, 185, 129, 0.18) 0px, transparent 45%),
+        radial-gradient(at 50% 100%, rgba(124, 58, 237, 0.2) 0px, transparent 55%),
+        linear-gradient(180deg, #070b14 0%, #0f172a 100%);
+      --dot-color: rgba(148, 163, 184, 0.09);
+      --card: rgba(17, 24, 39, 0.78);
+      --card-border: rgba(148, 163, 184, 0.14);
+      --inner-border: rgba(129, 140, 248, 0.2);
       --text: #f1f5f9;
       --muted: #94a3b8;
-      --input-bg: #1e293b;
+      --input-bg: rgba(30, 41, 59, 0.85);
       --input-border: #334155;
-      --item-bg: #162033;
-      --shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.45);
+      --item-bg: rgba(22, 32, 51, 0.88);
+      --shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.5);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; }
     body {
-      background: var(--bg);
-      background-image: var(--bg-gradient);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(var(--dot-color) 1.15px, transparent 1.15px),
+        var(--bg-mesh);
+      background-size: 24px 24px, cover;
       background-attachment: fixed;
       color: var(--text);
-      padding-bottom: 48px;
-      transition: background 0.3s ease, color 0.3s ease;
+      padding-bottom: 52px;
+      min-height: 100vh;
+      transition: background-color 0.3s ease, color 0.3s ease;
     }
 
     /* Login Gate Screen */
@@ -54,9 +70,11 @@
     }
     .login-card {
       background: var(--card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--card-border);
-      box-shadow: 0 20px 45px rgba(30, 41, 59, 0.14);
-      border-radius: 20px;
+      box-shadow: 0 24px 50px -12px rgba(30, 41, 59, 0.22);
+      border-radius: 22px;
       max-width: 400px;
       width: 100%;
       overflow: hidden;
@@ -64,7 +82,7 @@
     .login-banner {
       background: linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #7c3aed 100%);
       color: #fff;
-      padding: 26px 22px;
+      padding: 28px 22px;
       text-align: center;
       position: relative;
     }
@@ -77,7 +95,7 @@
       color: #fff;
       width: 34px;
       height: 34px;
-      border-radius: 9px;
+      border-radius: 10px;
       cursor: pointer;
       font-size: 0.95rem;
       display: flex;
@@ -85,33 +103,33 @@
       justify-content: center;
     }
     .login-logo {
-      width: 48px; height: 48px;
-      border-radius: 14px;
+      width: 50px; height: 50px;
+      border-radius: 15px;
       background: rgba(255, 255, 255, 0.2);
-      border: 1px solid rgba(255, 255, 255, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.35);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.3rem;
+      font-size: 1.35rem;
       font-weight: 800;
       margin-bottom: 10px;
     }
-    .login-banner h2 { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.02em; }
-    .login-banner p { font-size: 0.8rem; color: #c7d2fe; margin-top: 3px; }
-    .login-body { padding: 22px; display: flex; flex-direction: column; gap: 12px; }
+    .login-banner h2 { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; }
+    .login-banner p { font-size: 0.81rem; color: #c7d2fe; margin-top: 3px; }
+    .login-body { padding: 22px; display: flex; flex-direction: column; gap: 13px; }
     .login-error {
       background: #ffe4e6;
       color: #9f1239;
       font-size: 0.82rem;
       font-weight: 600;
       padding: 9px 12px;
-      border-radius: 9px;
+      border-radius: 10px;
       text-align: center;
     }
     .sync-pill {
       display: inline-block;
-      margin-top: 8px;
-      padding: 4px 11px;
+      margin-top: 9px;
+      padding: 4px 12px;
       border-radius: 99px;
       font-size: 0.72rem;
       font-weight: 700;
@@ -119,9 +137,11 @@
       color: #e0e7ff;
     }
 
-    /* Vibrant Gradient Topbar */
+    /* Vibrant Frosted Topbar */
     .topbar {
-      background: linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #7c3aed 100%);
+      background: linear-gradient(135deg, rgba(49, 46, 129, 0.94) 0%, rgba(79, 70, 229, 0.94) 55%, rgba(124, 58, 237, 0.94) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       color: #fff;
       padding: 14px 18px;
       display: flex;
@@ -130,43 +150,45 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      box-shadow: 0 6px 20px rgba(79, 70, 229, 0.28);
+      box-shadow: 0 8px 24px rgba(79, 70, 229, 0.25);
     }
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand-icon {
       width: 36px; height: 36px; border-radius: 10px;
       background: rgba(255, 255, 255, 0.18);
-      backdrop-filter: blur(6px);
       display: flex; align-items: center; justify-content: center;
-      font-size: 1.1rem; font-weight: 800;
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      font-size: 1.05rem; font-weight: 800;
+      border: 1px solid rgba(255, 255, 255, 0.28);
     }
-    .topbar h1 { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
+    .topbar h1 { font-size: 1.18rem; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
     .subtitle { font-size: 0.72rem; color: #c7d2fe; font-weight: 500; }
 
     .nav-controls { display: flex; align-items: center; gap: 8px; }
     .theme-btn, .logout-btn {
       background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.26);
       color: #fff;
       height: 34px;
-      border-radius: 9px;
+      border-radius: 10px;
       cursor: pointer;
       display: flex; align-items: center; justify-content: center;
       transition: transform 0.15s ease, background 0.2s;
     }
     .theme-btn { width: 34px; font-size: 0.95rem; }
-    .logout-btn { padding: 0 11px; font-size: 0.76rem; font-weight: 700; }
+    .logout-btn { padding: 0 12px; font-size: 0.76rem; font-weight: 700; }
     .theme-btn:hover, .logout-btn:hover { background: rgba(255, 255, 255, 0.28); transform: scale(1.03); }
 
-    .container { max-width: 640px; margin: 20px auto; padding: 0 14px; display: flex; flex-direction: column; gap: 18px; }
+    .container { max-width: 660px; margin: 20px auto; padding: 0 14px; display: flex; flex-direction: column; gap: 18px; }
     .hidden { display: none !important; }
 
+    /* Frosted Glass Cards */
     .card {
       background: var(--card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--card-border);
       padding: 18px;
-      border-radius: 16px;
+      border-radius: 18px;
       box-shadow: var(--shadow);
       transition: background 0.3s ease, border-color 0.3s ease;
     }
@@ -188,8 +210,8 @@
     .stat-paid::before { background: linear-gradient(90deg, #10b981, #059669); }
     .stat-pending::before { background: linear-gradient(90deg, #f43f5e, #e11d48); }
 
-    .stat > span { font-size: 0.75rem; font-weight: 600; color: var(--muted); display: block; }
-    .stat h2 { font-size: 1.3rem; font-weight: 800; margin-top: 6px; letter-spacing: -0.02em; }
+    .stat > span { font-size: 0.74rem; font-weight: 600; color: var(--muted); display: block; }
+    .stat h2 { font-size: 1.28rem; font-weight: 800; margin-top: 6px; letter-spacing: -0.02em; }
     .c-indigo { color: #4f46e5; }
     body.dark .c-indigo { color: #818cf8; }
     .c-green { color: #059669; }
@@ -222,7 +244,7 @@
       color: #fff;
       border: none;
       padding: 12px;
-      border-radius: 10px;
+      border-radius: 11px;
       font-weight: 700;
       font-size: 0.92rem;
       cursor: pointer;
@@ -231,31 +253,43 @@
     }
     .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(79, 70, 229, 0.38); }
 
+    /* Unified Button System */
     .btn-sm {
-      padding: 7px 11px;
-      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 9px;
       border: none;
       font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.2s;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 0.12s ease, opacity 0.2s, background 0.2s;
     }
-    .btn-sm:hover { transform: translateY(-1px); opacity: 0.93; }
+    .btn-sm:hover { transform: translateY(-1px); opacity: 0.94; }
+    .btn-sm:active { transform: translateY(0); }
+
     .btn-success { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
     .btn-wa { background: linear-gradient(135deg, #22c55e, #16a34a); color: #fff; }
     .btn-call { background: linear-gradient(135deg, #0ea5e9, #0284c7); color: #fff; }
-    .btn-warn { background: rgba(245, 158, 11, 0.16); color: #b45309; }
+    .btn-warn { background: rgba(245, 158, 11, 0.16); color: #b45309; border: 1px solid rgba(245, 158, 11, 0.28); }
     body.dark .btn-warn { color: #fcd34d; }
     .btn-pdf { background: linear-gradient(135deg, #312e81, #4338ca); color: #fff; }
-    .btn-outline { background: rgba(99, 102, 241, 0.12); color: #4f46e5; }
-    body.dark .btn-outline { color: #a5b4fc; }
-    .btn-danger { background: rgba(244, 63, 94, 0.14); color: #e11d48; }
+    .btn-outline { background: rgba(99, 102, 241, 0.11); color: #4f46e5; border: 1px solid rgba(99, 102, 241, 0.2); }
+    body.dark .btn-outline { color: #a5b4fc; border-color: rgba(129, 140, 248, 0.25); }
+    .btn-undo { background: rgba(249, 115, 22, 0.12); color: #c2410c; border: 1px solid rgba(249, 115, 22, 0.26); }
+    body.dark .btn-undo { color: #fdba74; }
+    .btn-danger { background: rgba(244, 63, 94, 0.12); color: #e11d48; border: 1px solid rgba(244, 63, 94, 0.24); }
     body.dark .btn-danger { color: #fda4af; }
 
     .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 8px; flex-wrap: wrap; }
     .section-header h3 { margin-bottom: 0; }
     .badge-info {
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 700;
       background: rgba(79, 70, 229, 0.12);
       color: #4f46e5;
@@ -264,24 +298,27 @@
     }
     body.dark .badge-info { color: #a5b4fc; }
 
-    .list-container { display: flex; flex-direction: column; gap: 12px; }
+    .list-container { display: flex; flex-direction: column; gap: 14px; }
     .item-card {
       background: var(--item-bg);
-      border: 1.5px solid var(--card-border);
-      padding: 14px;
-      border-radius: 12px;
+      border: 1px solid var(--inner-border);
+      padding: 15px;
+      border-radius: 14px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      transition: transform 0.15s ease, border-color 0.2s;
+      gap: 11px;
+      transition: transform 0.15s ease, border-color 0.2s, box-shadow 0.2s;
     }
-    .item-card:hover { border-color: rgba(99, 102, 241, 0.4); }
-    .item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .item-card:hover {
+      border-color: rgba(99, 102, 241, 0.42);
+      box-shadow: 0 8px 20px -8px rgba(79, 70, 229, 0.18);
+    }
+    .item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
     .room-pill {
       display: inline-block;
       background: rgba(79, 70, 229, 0.12);
       color: #4f46e5;
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 6px;
@@ -293,7 +330,7 @@
       display: inline-block;
       background: rgba(16, 185, 129, 0.12);
       color: #059669;
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 6px;
@@ -307,7 +344,7 @@
       color: #b91c1c;
       font-size: 0.7rem;
       font-weight: 800;
-      padding: 3px 8px;
+      padding: 3px 9px;
       border-radius: 6px;
       margin-top: 6px;
     }
@@ -317,22 +354,50 @@
       color: #0369a1;
       font-size: 0.7rem;
       font-weight: 700;
-      padding: 3px 8px;
+      padding: 3px 9px;
       border-radius: 6px;
       margin-top: 6px;
     }
     body.dark .call-info-pill { color: #7dd3fc; }
 
-    .call-box {
-      background: rgba(14, 165, 233, 0.06);
-      border: 1px solid rgba(14, 165, 233, 0.22);
+    /* Clean Aligned Action Grids */
+    .call-bar {
+      background: rgba(14, 165, 233, 0.07);
+      border: 1px solid rgba(14, 165, 233, 0.2);
       border-radius: 10px;
-      padding: 9px 10px;
-      display: flex;
+      padding: 8px;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr 1fr;
       gap: 8px;
-      flex-wrap: wrap;
+    }
+    .primary-action-grid {
+      display: grid;
+      grid-template-columns: 84px 1fr 1.2fr;
+      gap: 8px;
       align-items: center;
-      justify-content: space-between;
+    }
+    .paid-action-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 8px;
+    }
+    .utility-action-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--inner-border);
+    }
+    .mode-select { height: 36px; padding: 0 8px; font-size: 0.78rem; border-radius: 9px; }
+
+    @media (max-width: 480px) {
+      .stats-grid-3 { gap: 8px; }
+      .stat { padding: 13px 10px; }
+      .stat h2 { font-size: 1.1rem; }
+      .primary-action-grid { grid-template-columns: 78px 1fr; }
+      .primary-action-grid .wa-span { grid-column: span 2; }
+      .call-bar { grid-template-columns: 1fr 1fr; }
+      .call-bar .call-main { grid-column: span 2; }
     }
 
     .meta-text { font-size: 0.81rem; color: var(--muted); line-height: 1.55; margin-top: 4px; }
@@ -342,13 +407,12 @@
     .badge-overdue { background: #ffe4e6; color: #9f1239; }
 
     .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .mode-select { width: auto; padding: 6px 9px; font-size: 0.78rem; border-radius: 8px; }
 
     .qr-box {
       text-align: center;
       background: var(--input-bg);
       padding: 16px;
-      border-radius: 12px;
+      border-radius: 14px;
       margin: 14px 0;
       border: 1.5px dashed #818cf8;
     }
@@ -381,7 +445,7 @@
     .modal {
       position: fixed; inset: 0;
       background: rgba(15, 23, 42, 0.72);
-      backdrop-filter: blur(4px);
+      backdrop-filter: blur(5px);
       display: flex; align-items: center; justify-content: center;
       padding: 16px; z-index: 50;
     }
@@ -389,15 +453,15 @@
       background: #ffffff;
       color: #0f172a;
       padding: 24px;
-      border-radius: 16px;
+      border-radius: 18px;
       max-width: 400px;
       width: 100%;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.3);
     }
 
     @media print {
       .no-print { display: none !important; }
-      body { background: #fff; }
+      body { background: #fff !important; background-image: none !important; }
       .modal { position: static; background: none; padding: 0; }
       .modal-content { box-shadow: none; border: 1px solid #cbd5e1; max-width: 100%; }
     }
@@ -475,8 +539,8 @@
             <input type="text" id="cfg-upi-id" placeholder="Owner UPI ID (e.g. name@okicici)" required />
           </div>
           <div class="row-2">
-            <input type="password" id="cfg-owner-pass" placeholder="New Owner Password (leave blank to keep)" />
-            <button type="submit" class="btn-sm btn-pdf" style="height:43px;">Save Settings</button>
+            <input type="password" id="cfg-owner-pass" placeholder="New Owner Password (optional)" />
+            <button type="submit" class="btn-sm btn-pdf" style="height:43px; width:100%;">Save Settings</button>
           </div>
         </form>
       </section>
@@ -489,7 +553,7 @@
             <input type="text" id="s-room" placeholder="Room No (e.g. 101)" required />
           </div>
           <div class="row-2">
-            <input type="tel" id="s-phone" placeholder="10-digit Mobile No (Auto +91)" required />
+            <input type="tel" id="s-phone" placeholder="10-digit Mobile (Auto +91)" required />
             <input type="date" id="s-joining" title="Joining Date" required />
           </div>
           <div class="row-2">
@@ -501,7 +565,7 @@
               <option value="Paid">Deposit Status: Paid</option>
               <option value="Pending">Deposit Status: Pending</option>
             </select>
-            <input type="password" id="s-password" placeholder="Set Initial Student Password" required />
+            <input type="password" id="s-password" placeholder="Initial Student Password" required />
           </div>
           <button type="submit" class="btn-primary">+ Add Student & Create Encrypted Login</button>
         </form>
@@ -512,7 +576,7 @@
           <h3>📋 Student Records</h3>
           <div style="display:flex; gap:6px; align-items:center;">
             <span class="badge-info">Calls: 4, 6, 8, 10</span>
-            <button class="btn-sm btn-outline" onclick="resetNewMonth()" title="Start New Month">New Month</button>
+            <button class="btn-sm btn-outline" style="height:30px; font-size:0.73rem;" onclick="resetNewMonth()" title="Start New Month">New Month</button>
           </div>
         </div>
         <div class="filter-row">
@@ -542,7 +606,7 @@
         <h3>🔐 Change Your Private Password</h3>
         <form id="student-pass-form" class="row-2">
           <input type="password" id="new-student-pass" placeholder="Enter new private password" required />
-          <button type="submit" class="btn-sm btn-pdf" style="height:43px;">Update Password</button>
+          <button type="submit" class="btn-sm btn-pdf" style="height:43px; width:100%;">Update Password</button>
         </form>
         <p style="font-size:0.75rem; color:var(--muted); margin-top:8px;">Your password is SHA-256 encrypted. Not even the PG owner can see it.</p>
       </section>
@@ -573,7 +637,7 @@
     <div class="modal-content" id="receipt-box"></div>
   </div>
 
-  <!-- FIREBASE REAL-TIME CLOUD SYNC + SHA-256 AUTH + AUTO +91 + SMART CALL SCHEDULE -->
+  <!-- FIREBASE REAL-TIME CLOUD SYNC + SHA-256 AUTH + AUTO +91 + SMART CALL + UNDO -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -590,9 +654,8 @@
 
     const COMMON_USERNAME = "ApnaPG";
     const ONE_DAY_MS = 24 * 60 * 60 * 1000;
-    const CALL_SCHEDULE_DAYS = [4, 6, 8, 10]; // Alternate days from 4th to 10th
+    const CALL_SCHEDULE_DAYS = [4, 6, 8, 10];
 
-    // Auto India (+91) phone formatter
     function formatIndiaPhone(phone) {
       const digits = String(phone || "").replace(/\D/g, "");
       if (digits.length === 10) return `91${digits}`;
@@ -641,7 +704,6 @@
       return { isDue: false, label: `🗓️ ${nextText}${callAttempts > 0 ? ` • Missed: ${callAttempts}` : ""}`, badgeType: "info" };
     }
 
-    // SHA-256 Password Hashing Helper
     async function hashPassword(plainText) {
       const encoder = new TextEncoder();
       const data = encoder.encode("ApnaPG_Salt_" + plainText);
@@ -948,7 +1010,7 @@
           <div class="item-card">
             <div class="item-top">
               <div>
-                <strong>${s.name}</strong><span class="room-pill">Room ${s.room}</span><span class="enc-pill">🔒 Private Pass</span>
+                <strong>${s.name}</strong><span class="room-pill">Room ${s.room}</span><span class="enc-pill">🔒 Private</span>
                 <div class="meta-text">
                   Mob: +${waPhone} • Joined: ${s.joiningDate || "N/A"}<br/>
                   Rent: <strong>₹${s.rent}</strong> ${s.paymentMode ? `(${s.paymentMode})` : ""} • Deposit: ₹${s.depositAmt || 0} (<strong>${s.deposit}</strong>)
@@ -963,28 +1025,33 @@
             </div>
 
             ${currentStatus !== "Paid" ? `
-              <div class="call-box">
-                <a href="${telHref}" class="btn-sm btn-call" style="text-decoration:none">📞 Call Now</a>
-                <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                  <button class="btn-sm btn-warn" onclick="logCallStatus(${s.id}, 'No Answer')">No Answer</button>
-                  <button class="btn-sm btn-success" onclick="logCallStatus(${s.id}, 'Picked Up')">Picked Up</button>
-                </div>
+              <div class="call-bar">
+                <a href="${telHref}" class="btn-sm btn-call call-main">📞 Call Now</a>
+                <button class="btn-sm btn-warn" onclick="logCallStatus(${s.id}, 'No Answer')">No Answer</button>
+                <button class="btn-sm btn-success" onclick="logCallStatus(${s.id}, 'Picked Up')">Picked Up</button>
               </div>
             ` : ""}
 
-            <div class="actions">
-              ${currentStatus !== "Paid"
-                ? `<select id="mode-${s.id}" class="mode-select">
-                     <option value="UPI">UPI</option>
-                     <option value="Cash">Cash</option>
-                   </select>
-                   <button class="btn-sm btn-success" onclick="markPaid(${s.id})">Mark Paid</button>
-                   <a href="https://wa.me/${waPhone}?text=${waMsg}" target="_blank" class="btn-sm btn-wa" style="text-decoration:none">WhatsApp Reminder</a>`
-                : `<button class="btn-sm btn-pdf" onclick="openReceipt(${s.id})">PDF / Receipt</button>`
-              }
+            ${currentStatus !== "Paid" ? `
+              <div class="primary-action-grid">
+                <select id="mode-${s.id}" class="mode-select">
+                  <option value="UPI">UPI</option>
+                  <option value="Cash">Cash</option>
+                </select>
+                <button class="btn-sm btn-success" onclick="markPaid(${s.id})">Mark Paid</button>
+                <a href="https://wa.me/${waPhone}?text=${waMsg}" target="_blank" class="btn-sm btn-wa wa-span">WhatsApp Reminder</a>
+              </div>
+            ` : `
+              <div class="paid-action-grid">
+                <button class="btn-sm btn-pdf" onclick="openReceipt(${s.id})">📄 PDF / Receipt</button>
+                <button class="btn-sm btn-undo" onclick="undoPaid(${s.id})">↩ Undo Paid</button>
+              </div>
+            `}
+
+            <div class="utility-action-grid">
               ${s.deposit === "Pending"
-                ? `<button class="btn-sm btn-outline" onclick="markDepositPaid(${s.id})">Mark Deposit Paid</button>`
-                : ""
+                ? `<button class="btn-sm btn-outline" onclick="markDepositPaid(${s.id})">Deposit Paid</button>`
+                : `<button class="btn-sm btn-undo" onclick="undoDeposit(${s.id})">↩ Undo Dep.</button>`
               }
               <button class="btn-sm btn-outline" onclick="resetStudentPassword(${s.id})">Reset Pass</button>
               <button class="btn-sm btn-danger" onclick="deleteStudent(${s.id})">Delete</button>
@@ -1079,10 +1146,34 @@
       }
     };
 
+    // Undo accidental Mark Paid
+    window.undoPaid = async function(id) {
+      const s = students.find(x => x.id === id);
+      if (!s) return;
+      if (confirm(`Undo rent payment for ${s.name} (Room ${s.room})? Status will revert to Pending.`)) {
+        s.status = "Pending";
+        s.paymentMode = "";
+        s.paidDate = "";
+        await saveAllData();
+        renderOwnerDashboard();
+      }
+    };
+
     window.markDepositPaid = async function(id) {
       const s = students.find(x => x.id === id);
       if (s) {
         s.deposit = "Paid";
+        await saveAllData();
+        renderOwnerDashboard();
+      }
+    };
+
+    // Undo accidental Deposit Paid
+    window.undoDeposit = async function(id) {
+      const s = students.find(x => x.id === id);
+      if (!s) return;
+      if (confirm(`Undo deposit status for ${s.name} (Room ${s.room})? Deposit will revert to Pending.`)) {
+        s.deposit = "Pending";
         await saveAllData();
         renderOwnerDashboard();
       }
@@ -1138,7 +1229,7 @@
         </div>
         <div class="actions no-print" style="justify-content:center;">
           <button class="btn-sm btn-pdf" onclick="window.print()">Download / Print PDF</button>
-          <a href="https://wa.me/${waPhone}?text=${receiptText}" target="_blank" class="btn-sm btn-wa" style="text-decoration:none">Share on WhatsApp</a>
+          <a href="https://wa.me/${waPhone}?text=${receiptText}" target="_blank" class="btn-sm btn-wa">Share on WhatsApp</a>
           <button class="btn-sm btn-outline" onclick="closeReceipt()">Close</button>
         </div>
       `;
@@ -1191,7 +1282,7 @@
               <img src="${qrUrl}" alt="UPI QR Code" />
               <div>
                 <span class="upi-chip">UPI: ${activeUpi}</span>
-                <button class="btn-sm btn-outline" style="margin-left:4px;" onclick="copyUpiId('${activeUpi}')">Copy</button>
+                <button class="btn-sm btn-outline" style="margin-left:4px; height:30px;" onclick="copyUpiId('${activeUpi}')">Copy</button>
               </div>
               <a href="${upiLink}" class="btn-primary" style="display:inline-block; text-decoration:none; margin-top:12px;">Pay via UPI App</a>
             </div>
