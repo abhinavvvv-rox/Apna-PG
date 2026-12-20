@@ -310,6 +310,7 @@
     }
     .btn-sm:hover { transform: translateY(-1px); opacity: 0.94; }
     .btn-success { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
+    .btn-part { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; }
     .btn-wa { background: linear-gradient(135deg, #22c55e, #16a34a); color: #fff; }
     .btn-call { background: linear-gradient(135deg, #0ea5e9, #0284c7); color: #fff; }
     .btn-pdf { background: linear-gradient(135deg, #1e293b, #334155); color: #fff; }
@@ -385,6 +386,7 @@
     .meta-text { font-size: 0.81rem; color: var(--muted); line-height: 1.55; margin-top: 4px; }
     .badge { padding: 4px 10px; border-radius: 99px; font-size: 0.72rem; font-weight: 800; white-space: nowrap; }
     .badge-paid { background: #d1fae5; color: #065f46; }
+    .badge-partial { background: #ffedd5; color: #9a3412; }
     .badge-pending { background: #fef3c7; color: #92400e; }
     .badge-overdue { background: #ffe4e6; color: #9f1239; }
 
@@ -503,11 +505,11 @@
           <h2 id="total-students" class="c-indigo">0</h2>
         </div>
         <div class="card stat stat-paid">
-          <span>Paid (<span id="paid-count">0</span>)</span>
+          <span>Collected (<span id="paid-count">0</span> Paid)</span>
           <h2 id="total-collected" class="c-green">₹0</h2>
         </div>
         <div class="card stat stat-pending">
-          <span>Pending (<span id="pending-count">0</span>)</span>
+          <span>Balance (<span id="pending-count">0</span> Due)</span>
           <h2 id="total-pending" class="c-red">₹0</h2>
         </div>
       </section>
@@ -567,7 +569,7 @@
           <input type="text" id="search-input" placeholder="Search name or room..." oninput="renderOwnerDashboard()" />
           <select id="status-filter" onchange="renderOwnerDashboard()">
             <option value="ALL">All Status</option>
-            <option value="Pending">Pending / Overdue</option>
+            <option value="Pending">Pending / Partial / Overdue</option>
             <option value="Paid">Paid</option>
           </select>
         </div>
@@ -793,6 +795,7 @@
 
     function getRentStatus(s) {
       if (s.status === "Paid") return "Paid";
+      if (Number(s.paidAmount || 0) > 0 && Number(s.paidAmount || 0) < Number(s.rent)) return "Partial";
       return new Date().getDate() > 10 ? "Overdue" : "Pending";
     }
 
@@ -847,19 +850,20 @@
         const currentStatus = getRentStatus(s);
         const adv = Number(s.advanceMonths || 0);
         const lastMonths = Number(s.lastPaidMonths || 1);
-        const lastTotal = Number(s.lastPaidAmount || s.rent);
+        const paidAmt = currentStatus === "Paid" ? Number(s.lastPaidAmount || s.rent) : Number(s.paidAmount || 0);
+        const balance = currentStatus === "Paid" ? 0 : Math.max(0, Number(s.rent) - paidAmt);
 
-        if (currentStatus === "Paid") { collected += lastTotal; paidCount++; }
-        else { pending += Number(s.rent); pendingCount++; }
+        if (currentStatus === "Paid") { collected += paidAmt; paidCount++; }
+        else { collected += paidAmt; pending += balance; pendingCount++; }
 
         const matchesSearch = s.name.toLowerCase().includes(query) || s.room.toLowerCase().includes(query);
         const matchesFilter = filter === "ALL" || (filter === "Paid" && currentStatus === "Paid") || (filter === "Pending" && currentStatus !== "Paid");
         if (!matchesSearch || !matchesFilter) return;
 
-        const badgeClass = currentStatus === "Paid" ? "badge-paid" : (currentStatus === "Overdue" ? "badge-overdue" : "badge-pending");
+        const badgeClass = currentStatus === "Paid" ? "badge-paid" : (currentStatus === "Partial" ? "badge-partial" : (currentStatus === "Overdue" ? "badge-overdue" : "badge-pending"));
         const waPhone = formatIndiaPhone(s.phone);
-        const upiLink = `upi://pay?pa=${activeUpi}&pn=${cleanPgName}&am=${s.rent}&cu=INR`;
-        const waMsg = encodeURIComponent(`Hi ${s.name}, your ${activePgName} rent of ₹${s.rent} (${currentStatus}) is due.\n\nLogin: ${COMMON_USERNAME}\nUPI: ${activeUpi}\nPay: ${upiLink}`);
+        const upiLink = `upi://pay?pa=${activeUpi}&pn=${cleanPgName}&am=${balance}&cu=INR`;
+        const waMsg = encodeURIComponent(`Hi ${s.name}, your ${activePgName} rent balance of ₹${balance} (${currentStatus}) is due.\n\nLogin: ${COMMON_USERNAME}\nUPI: ${activeUpi}\nPay: ${upiLink}`);
 
         list.innerHTML += `
           <div class="item-card">
@@ -869,7 +873,11 @@
                 ${adv > 0 ? `<span class="adv-pill">Adv: +${adv}M</span>` : ""}
                 <div class="meta-text">
                   Mob: +${waPhone} • Joined: ${s.joiningDate || "N/A"}<br/>
-                  Rent: <strong>₹${s.rent}/mo</strong> ${currentStatus === "Paid" ? `• Paid: <strong>₹${lastTotal}</strong> (${lastMonths}M, ${s.paymentMode || "UPI"})` : ""} • Deposit: ₹${s.depositAmt || 0} (<strong>${s.deposit}</strong>)
+                  Rent: <strong>₹${s.rent}/mo</strong>
+                  ${currentStatus === "Paid"
+                    ? `• Paid: <strong>₹${paidAmt}</strong> (${lastMonths}M, ${s.paymentMode || "UPI"})`
+                    : (paidAmt > 0 ? `• Paid: <strong style="color:#059669;">₹${paidAmt}</strong> • Balance: <strong style="color:#e11d48;">₹${balance}</strong>` : "")}
+                  • Deposit: ₹${s.depositAmt || 0} (<strong>${s.deposit}</strong>)
                 </div>
               </div>
               <span class="badge ${badgeClass}">${currentStatus}</span>
@@ -883,6 +891,8 @@
                    </select>
                    <select id="mode-${s.id}" class="mode-select"><option value="UPI">UPI</option><option value="Cash">Cash</option></select>
                    <button class="btn-sm btn-success" onclick="markPaid(${s.id})">Mark Paid</button>
+                   <button class="btn-sm btn-part" onclick="addPartialPayment(${s.id})">Pay Part</button>
+                   ${paidAmt > 0 ? `<button class="btn-sm btn-undo" onclick="undoPaid(${s.id})">↩ Reset</button>` : ""}
                    <a href="https://wa.me/${waPhone}?text=${waMsg}" target="_blank" class="btn-sm btn-wa">WhatsApp</a>
                    <a href="tel:+${waPhone}" class="btn-sm btn-call">Call</a>`
                 : `<button class="btn-sm btn-pdf" onclick="openReceipt(${s.id})">PDF / Receipt</button>
@@ -928,6 +938,7 @@
         status: "Pending",
         paymentMode: "",
         paidDate: "",
+        paidAmount: 0,
         advanceMonths: 0,
         lastPaidMonths: 1,
         lastPaidAmount: 0
@@ -937,17 +948,48 @@
       renderOwnerDashboard();
     });
 
+    window.addPartialPayment = async function(id) {
+      const s = students.find(x => x.id === id);
+      if (!s) return;
+      const alreadyPaid = Number(s.paidAmount || 0);
+      const balance = Math.max(0, Number(s.rent) - alreadyPaid);
+      const raw = prompt(`${s.name} — Rent: ₹${s.rent} | Already Paid: ₹${alreadyPaid} | Balance: ₹${balance}\n\nEnter amount received now (₹):`);
+      if (raw === null) return;
+      const amt = Number(raw.trim());
+      if (!amt || amt <= 0) { alert("Enter a valid positive amount."); return; }
+      const modeEl = document.getElementById(`mode-${id}`);
+      const newTotal = alreadyPaid + amt;
+      s.paidAmount = newTotal;
+      s.paymentMode = modeEl ? modeEl.value : "UPI";
+      s.paidDate = new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+      if (newTotal >= Number(s.rent)) {
+        s.status = "Paid";
+        s.lastPaidMonths = 1;
+        s.lastPaidAmount = newTotal;
+        s.advanceMonths = 0;
+        await saveAllData();
+        renderOwnerDashboard();
+        openReceipt(id);
+      } else {
+        s.status = "Partial";
+        await saveAllData();
+        renderOwnerDashboard();
+      }
+    };
+
     window.markPaid = async function(id) {
       const s = students.find(x => x.id === id);
       const modeEl = document.getElementById(`mode-${id}`);
       const monthsEl = document.getElementById(`months-${id}`);
       const months = monthsEl ? Number(monthsEl.value) : 1;
       if (s) {
+        const total = Number(s.rent) * months;
         s.status = "Paid";
         s.paymentMode = modeEl ? modeEl.value : "UPI";
         s.paidDate = new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+        s.paidAmount = total;
         s.lastPaidMonths = months;
-        s.lastPaidAmount = Number(s.rent) * months;
+        s.lastPaidAmount = total;
         s.advanceMonths = Math.max(0, months - 1);
         await saveAllData();
         renderOwnerDashboard();
@@ -957,10 +999,11 @@
 
     window.undoPaid = async function(id) {
       const s = students.find(x => x.id === id);
-      if (s && confirm(`Undo rent payment for ${s.name}? Status will return to Pending.`)) {
+      if (s && confirm(`Reset rent payment for ${s.name}? Paid amount & status will return to Pending.`)) {
         s.status = "Pending";
         s.paymentMode = "";
         s.paidDate = "";
+        s.paidAmount = 0;
         s.advanceMonths = 0;
         s.lastPaidMonths = 1;
         s.lastPaidAmount = 0;
@@ -1013,6 +1056,7 @@
             s.status = "Pending";
             s.paymentMode = "";
             s.paidDate = "";
+            s.paidAmount = 0;
             s.lastPaidMonths = 1;
             s.lastPaidAmount = 0;
           }
@@ -1065,28 +1109,34 @@
       const status = getRentStatus(s);
       const adv = Number(s.advanceMonths || 0);
       const lastMonths = Number(s.lastPaidMonths || 1);
-      const lastTotal = Number(s.lastPaidAmount || s.rent);
+      const paidAmt = status === "Paid" ? Number(s.lastPaidAmount || s.rent) : Number(s.paidAmount || 0);
+      const balance = status === "Paid" ? 0 : Math.max(0, Number(s.rent) - paidAmt);
       const activeUpi = (pgConfig.upiId || "").trim();
       const pgName = pgConfig.pgName || "ApnaPG";
       const cleanPgName = pgName.replace(/[^a-zA-Z0-9]/g, "");
-      const upiLink = `upi://pay?pa=${activeUpi}&pn=${cleanPgName}&am=${s.rent}&cu=INR`;
+      const upiLink = `upi://pay?pa=${activeUpi}&pn=${cleanPgName}&am=${balance}&cu=INR`;
       const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(upiLink)}`;
+      const badgeClass = status === 'Paid' ? 'badge-paid' : (status === 'Partial' ? 'badge-partial' : 'badge-overdue');
       document.getElementById("student-portal-details").innerHTML = `
         <div class="item-top">
           <div><strong>Welcome, ${s.name}</strong><span class="room-pill">Room ${s.room}</span>
             ${adv > 0 ? `<span class="adv-pill">Adv: +${adv}M</span>` : ""}
-            <div class="meta-text">Joined: ${s.joiningDate || "N/A"}<br/>Deposit: ₹${s.depositAmt || 0} (<strong>${s.deposit}</strong>)</div>
+            <div class="meta-text">
+              Joined: ${s.joiningDate || "N/A"} • Rent: ₹${s.rent}/mo
+              ${paidAmt > 0 && status !== "Paid" ? `<br/>Paid: <strong style="color:#059669;">₹${paidAmt}</strong> • Balance: <strong style="color:#e11d48;">₹${balance}</strong>` : ""}
+              <br/>Deposit: ₹${s.depositAmt || 0} (<strong>${s.deposit}</strong>)
+            </div>
           </div>
-          <span class="badge ${status === 'Paid' ? 'badge-paid' : 'badge-overdue'}">${status}</span>
+          <span class="badge ${badgeClass}">${status}</span>
         </div>
         ${status !== "Paid" ? (activeUpi ? `
           <div class="qr-box">
-            <p style="font-size:0.86rem;">Scan QR or pay <strong>₹${s.rent}</strong> via UPI</p>
+            <p style="font-size:0.86rem;">Scan QR or pay remaining <strong>₹${balance}</strong> via UPI</p>
             <img src="${qrUrl}" alt="UPI QR" />
             <div><span class="upi-chip">UPI: ${activeUpi}</span> <button class="btn-sm btn-outline" style="height:28px;" onclick="copyUpiId('${activeUpi}')">Copy</button></div>
             <a href="${upiLink}" class="btn-primary" style="display:inline-block;text-decoration:none;margin-top:12px;">Pay via UPI App</a>
           </div>` : `<div class="qr-box"><p style="color:#e11d48;font-size:0.86rem;">Owner has not added UPI ID yet.</p></div>`)
-        : `<div style="margin-top:12px;"><p style="color:#059669;font-weight:600;margin-bottom:8px;">Paid ₹${lastTotal} (${lastMonths}M) on ${s.paidDate} (${s.paymentMode || "UPI"}). ${adv > 0 ? `(+${adv}M advance left)` : ""}</p>
+        : `<div style="margin-top:12px;"><p style="color:#059669;font-weight:600;margin-bottom:8px;">Paid ₹${paidAmt} (${lastMonths}M) on ${s.paidDate} (${s.paymentMode || "UPI"}). ${adv > 0 ? `(+${adv}M advance left)` : ""}</p>
            <button class="btn-sm btn-pdf" onclick="openReceipt(${s.id})">View PDF Receipt</button></div>`}`;
       renderStudentComplaints(s.id);
     }
