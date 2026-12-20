@@ -856,7 +856,6 @@
       let collected = 0, pending = 0, paidCount = 0, pendingCount = 0;
       const activeUpi = (pgConfig.upiId || "pgowner@upi").trim();
       const activePgName = pgConfig.pgName || "ApnaPG";
-      const cleanPgName = activePgName.replace(/[^a-zA-Z0-9]/g, "");
 
       students.forEach(s => {
         const currentStatus = getRentStatus(s);
@@ -874,8 +873,7 @@
 
         const badgeClass = currentStatus === "Paid" ? "badge-paid" : (currentStatus === "Partial" ? "badge-partial" : (currentStatus === "Overdue" ? "badge-overdue" : "badge-pending"));
         const waPhone = formatIndiaPhone(s.phone);
-        const upiLink = `upi://pay?pa=${activeUpi}&pn=${cleanPgName}&am=${balance}&cu=INR`;
-        const waMsg = encodeURIComponent(`Hi ${s.name}, your ${activePgName} rent balance of ₹${balance} (${currentStatus}) is due.\n\nLogin: ${COMMON_USERNAME}\nUPI: ${activeUpi}\nPay: ${upiLink}`);
+        const waMsg = encodeURIComponent(`Hi ${s.name}, your ${activePgName} rent balance of ₹${balance} (${currentStatus}) is due.\n\nUPI ID (Copy & Pay): ${activeUpi}\n\nOr login to pay via QR:\nhttps://abhinavvvv-rox.github.io/Apna-PG/\nUsername: ${COMMON_USERNAME}`);
         const req = s.pendingRequest;
 
         list.innerHTML += `
@@ -909,15 +907,13 @@
             ` : ""}
             <div class="actions">
               ${currentStatus !== "Paid"
-                ? <select id="months-${s.id}" class="mode-select" title="Select Months">
-  <option value="1">1M</option>
-  <option value="2">2M</option>
-  <option value="3">3M</option>
-  <option value="4">4M</option>
-  <option value="5">5M</option>
-  <option value="6">6M</option>
-
-                    
+                ? `<select id="months-${s.id}" class="mode-select" title="Select Months">
+                     <option value="1">1M</option>
+                     <option value="2">2M</option>
+                     <option value="3">3M</option>
+                     <option value="4">4M</option>
+                     <option value="5">5M</option>
+                     <option value="6">6M</option>
                    </select>
                    <select id="mode-${s.id}" class="mode-select"><option value="UPI">UPI</option><option value="Cash">Cash</option></select>
                    <button class="btn-sm btn-success" onclick="markPaid(${s.id})">Mark Paid</button>
