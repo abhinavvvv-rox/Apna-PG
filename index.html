@@ -1,9 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="google-site-verification" content="5M3F2qc-V3cjiF8K5rY2m95xbbqQj_6DVVZV_itXrrk" />
   <meta charset="UTF-8" />
-  <meta name="description" content="ApnaPG - Smart PG & Hostel rent tracking, UPI payment, and complaint management portal.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ApnaPG - Smart PG & Hostel Management Portal</title>
+  <meta name="description" content="ApnaPG is a smart PG and hostel management web app for digital rent tracking, UPI QR payments, automated PDF receipts, and real-time maintenance complaint tracking." />
+  <meta property="og:title" content="ApnaPG - Smart PG Management" />
+  <meta property="og:description" content="Manage PG & hostel rents, UPI payments, receipts, and student complaints effortlessly." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -92,6 +95,7 @@
     .login-wrapper {
       min-height: 100vh;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: 20px;
@@ -163,6 +167,15 @@
       font-weight: 700;
       background: rgba(255,255,255,0.18);
       color: #e0f2fe;
+    }
+    .seo-footer {
+      text-align: center;
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 8px;
+      line-height: 1.5;
+      border-top: 1px solid var(--inner-border);
+      padding-top: 10px;
     }
 
     .topbar {
@@ -448,6 +461,11 @@
           <input type="password" id="login-password" placeholder="Enter Owner or Your Student Password" required />
         </div>
         <button type="submit" class="btn-primary" style="margin-top:4px;">Unlock Portal</button>
+
+        <div class="seo-footer">
+          <strong>ApnaPG Smart Hostel & PG Management</strong><br/>
+          Digital rent tracking, instant UPI QR payments, automated PDF receipts, WhatsApp reminders, and real-time maintenance complaint tracking for PG owners and residents.
+        </div>
       </form>
     </div>
   </section>
