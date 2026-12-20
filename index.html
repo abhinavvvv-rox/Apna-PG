@@ -9,53 +9,85 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #dbeafe;
-      --bg-gradient:
-        radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.35) 0px, transparent 50%),
-        radial-gradient(at 100% 0%, rgba(16, 185, 129, 0.28) 0px, transparent 50%),
-        radial-gradient(at 100% 100%, rgba(99, 102, 241, 0.30) 0px, transparent 50%),
-        radial-gradient(at 0% 100%, rgba(6, 182, 212, 0.26) 0px, transparent 50%),
-        linear-gradient(135deg, #eff6ff 0%, #f0fdf4 50%, #e0e7ff 100%);
-      --card: rgba(255, 255, 255, 0.86);
+      --bg: #eef2ff;
+      --dot: rgba(79, 70, 229, 0.14);
+      --card: rgba(255, 255, 255, 0.78);
       --card-border: rgba(255, 255, 255, 0.9);
-      --inner-border: rgba(99, 102, 241, 0.14);
+      --inner-border: rgba(99, 102, 241, 0.16);
       --text: #0f172a;
       --muted: #475569;
-      --input-bg: #ffffff;
+      --input-bg: rgba(255, 255, 255, 0.9);
       --input-border: #cbd5e1;
-      --item-bg: rgba(255, 255, 255, 0.94);
-      --shadow: 0 12px 30px -8px rgba(15, 23, 42, 0.12);
+      --item-bg: rgba(255, 255, 255, 0.92);
+      --shadow: 0 14px 35px -10px rgba(30, 41, 59, 0.14);
+      --blob-1: rgba(59, 130, 246, 0.45);
+      --blob-2: rgba(16, 185, 129, 0.35);
+      --blob-3: rgba(139, 92, 246, 0.38);
     }
 
     body.dark {
-      --bg: #020617;
-      --bg-gradient:
-        radial-gradient(at 10% 10%, rgba(56, 189, 248, 0.35) 0px, transparent 48%),
-        radial-gradient(at 90% 15%, rgba(16, 185, 129, 0.28) 0px, transparent 45%),
-        radial-gradient(at 80% 85%, rgba(99, 102, 241, 0.32) 0px, transparent 50%),
-        radial-gradient(at 15% 85%, rgba(168, 85, 247, 0.28) 0px, transparent 50%),
-        linear-gradient(160deg, #020617 0%, #0f172a 60%, #06283d 100%);
-      --card: rgba(15, 23, 42, 0.78);
+      --bg: #030712;
+      --dot: rgba(148, 163, 184, 0.11);
+      --card: rgba(15, 23, 42, 0.70);
       --card-border: rgba(148, 163, 184, 0.18);
-      --inner-border: rgba(129, 140, 248, 0.22);
+      --inner-border: rgba(129, 140, 248, 0.24);
       --text: #f8fafc;
       --muted: #94a3b8;
-      --input-bg: rgba(30, 41, 59, 0.86);
+      --input-bg: rgba(30, 41, 59, 0.82);
       --input-border: #334155;
-      --item-bg: rgba(15, 23, 42, 0.9);
-      --shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.6);
+      --item-bg: rgba(15, 23, 42, 0.86);
+      --shadow: 0 18px 42px -10px rgba(0, 0, 0, 0.65);
+      --blob-1: rgba(56, 189, 248, 0.32);
+      --blob-2: rgba(16, 185, 129, 0.26);
+      --blob-3: rgba(168, 85, 247, 0.30);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; }
+
     body {
       background-color: var(--bg);
-      background-image: var(--bg-gradient);
+      background-image: radial-gradient(var(--dot) 1.2px, transparent 1.2px);
+      background-size: 26px 26px;
       background-attachment: fixed;
-      background-size: cover;
       min-height: 100vh;
       color: var(--text);
       padding-bottom: 48px;
-      transition: background 0.3s ease, color 0.3s ease;
+      position: relative;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    body::before, body::after {
+      content: "";
+      position: fixed;
+      width: 55vmax;
+      height: 55vmax;
+      border-radius: 50%;
+      filter: blur(90px);
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.9;
+      animation: floatAurora 18s ease-in-out infinite alternate;
+    }
+
+    body::before {
+      top: -18vmax;
+      left: -15vmax;
+      background: radial-gradient(circle, var(--blob-1) 0%, var(--blob-3) 60%, transparent 100%);
+    }
+
+    body::after {
+      bottom: -20vmax;
+      right: -15vmax;
+      background: radial-gradient(circle, var(--blob-2) 0%, var(--blob-1) 65%, transparent 100%);
+      animation-delay: -9s;
+      animation-duration: 22s;
+    }
+
+    @keyframes floatAurora {
+      0%   { transform: translate(0, 0) scale(1); }
+      50%  { transform: translate(8vmax, 6vmax) scale(1.12); }
+      100% { transform: translate(-4vmax, 10vmax) scale(0.95); }
     }
 
     .login-wrapper {
@@ -385,6 +417,7 @@
     @media print {
       .no-print { display: none !important; }
       body { background: #fff !important; background-image: none !important; }
+      body::before, body::after { display: none !important; }
       .modal { position: static; background: none; padding: 0; }
       .modal-content { box-shadow: none; border: 1px solid #cbd5e1; max-width: 100%; }
     }
