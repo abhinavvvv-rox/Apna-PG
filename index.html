@@ -370,6 +370,17 @@
       margin-left: 4px;
     }
     body.dark .enc-pill { color: #34d399; }
+    .adv-pill {
+      display: inline-block;
+      background: rgba(139, 92, 246, 0.16);
+      color: #7c3aed;
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-left: 4px;
+    }
+    body.dark .adv-pill { color: #c4b5fd; }
 
     .meta-text { font-size: 0.81rem; color: var(--muted); line-height: 1.55; margin-top: 4px; }
     .badge { padding: 4px 10px; border-radius: 99px; font-size: 0.72rem; font-weight: 800; white-space: nowrap; }
@@ -828,12 +839,17 @@
       const filter = document.getElementById("status-filter").value || "ALL";
       list.innerHTML = "";
       let collected = 0, pending = 0, paidCount = 0, pendingCount = 0;
-      const activeUpi = pgConfig.upiId || "pgowner@upi";
+      const activeUpi = (pgConfig.upiId || "pgowner@upi").trim();
       const activePgName = pgConfig.pgName || "ApnaPG";
+      const cleanPgName = activePgName.replace(/[^a-zA-Z0-9]/g, "");
 
       students.forEach(s => {
         const currentStatus = getRentStatus(s);
-        if (currentStatus === "Paid") { collected += Number(s.rent); paidCount++; }
+        const adv = Number(s.advanceMonths || 0);
+        const lastMonths = Number(s.lastPaidMonths || 1);
+        const lastTotal = Number(s.lastPaidAmount || s.rent);
+
+        if (currentStatus === "Paid") { collected += lastTotal; paidCount++; }
         else { pending += Number(s.rent); pendingCount++; }
 
         const matchesSearch = s.name.toLowerCase().includes(query) || s.room.toLowerCase().includes(query);
@@ -842,7 +858,7 @@
 
         const badgeClass = currentStatus === "Paid" ? "badge-paid" : (currentStatus === "Overdue" ? "badge-overdue" : "badge-pending");
         const waPhone = formatIndiaPhone(s.phone);
-        const upiLink = `upi://pay?pa=${encodeURIComponent(activeUpi)}&pn=${encodeURIComponent(activePgName)}&am=${s.rent}&cu=INR`;
+        const upiLink = `upi://pay?pa=${activeUpi}&pn=${cleanPgName}&am=${s.rent}&cu=INR`;
         const waMsg = encodeURIComponent(`Hi ${s.name}, your ${activePgName} rent of ₹${s.rent} (${currentStatus}) is due.\n\nLogin: ${COMMON_USERNAME}\nUPI: ${activeUpi}\nPay: ${upiLink}`);
 
         list.innerHTML += `
@@ -850,16 +866,22 @@
             <div class="item-top">
               <div>
                 <strong>${s.name}</strong><span class="room-pill">Room ${s.room}</span><span class="enc-pill">🔒 Private</span>
+                ${adv > 0 ? `<span class="adv-pill">Adv: +${adv}M</span>` : ""}
                 <div class="meta-text">
                   Mob: +${waPhone} • Joined: ${s.joiningDate || "N/A"}<br/>
-                  Rent: <strong>₹${s.rent}</strong> ${s.paymentMode ? `(${s.paymentMode})` : ""} • Deposit: ₹${s.depositAmt || 0} (<strong>${s.deposit}</strong>)
+                  Rent: <strong>₹${s.rent}/mo</strong> ${currentStatus === "Paid" ? `• Paid: <strong>₹${lastTotal}</strong> (${lastMonths}M, ${s.paymentMode || "UPI"})` : ""} • Deposit: ₹${s.depositAmt || 0} (<strong>${s.deposit}</strong>)
                 </div>
               </div>
               <span class="badge ${badgeClass}">${currentStatus}</span>
             </div>
             <div class="actions">
               ${currentStatus !== "Paid"
-                ? `<select id="mode-${s.id}" class="mode-select"><option value="UPI">UPI</option><option value="Cash">Cash</option></select>
+                ? `<select id="months-${s.id}" class="mode-select" title="Select Months">
+                     <option value="1">1M</option>
+                     <option value="2">2M</option>
+                     <option value="3">3M</option>
+                   </select>
+                   <select id="mode-${s.id}" class="mode-select"><option value="UPI">UPI</option><option value="Cash">Cash</option></select>
                    <button class="btn-sm btn-success" onclick="markPaid(${s.id})">Mark Paid</button>
                    <a href="https://wa.me/${waPhone}?text=${waMsg}" target="_blank" class="btn-sm btn-wa">WhatsApp</a>
                    <a href="tel:+${waPhone}" class="btn-sm btn-call">Call</a>`
@@ -905,7 +927,10 @@
         password: await hashPassword(passInput),
         status: "Pending",
         paymentMode: "",
-        paidDate: ""
+        paidDate: "",
+        advanceMonths: 0,
+        lastPaidMonths: 1,
+        lastPaidAmount: 0
       });
       await saveAllData();
       e.target.reset();
@@ -915,10 +940,15 @@
     window.markPaid = async function(id) {
       const s = students.find(x => x.id === id);
       const modeEl = document.getElementById(`mode-${id}`);
+      const monthsEl = document.getElementById(`months-${id}`);
+      const months = monthsEl ? Number(monthsEl.value) : 1;
       if (s) {
         s.status = "Paid";
         s.paymentMode = modeEl ? modeEl.value : "UPI";
         s.paidDate = new Date().toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+        s.lastPaidMonths = months;
+        s.lastPaidAmount = Number(s.rent) * months;
+        s.advanceMonths = Math.max(0, months - 1);
         await saveAllData();
         renderOwnerDashboard();
         openReceipt(id);
@@ -931,6 +961,9 @@
         s.status = "Pending";
         s.paymentMode = "";
         s.paidDate = "";
+        s.advanceMonths = 0;
+        s.lastPaidMonths = 1;
+        s.lastPaidAmount = 0;
         await saveAllData();
         renderOwnerDashboard();
       }
@@ -970,8 +1003,20 @@
     };
 
     window.resetNewMonth = async function() {
-      if (students.length && confirm("Start new month? All rents will reset to Pending.")) {
-        students.forEach(s => { s.status = "Pending"; s.paymentMode = ""; s.paidDate = ""; });
+      if (students.length && confirm("Start new month? Students with advance months left will automatically stay Paid.")) {
+        students.forEach(s => {
+          const adv = Number(s.advanceMonths || 0);
+          if (adv > 0) {
+            s.advanceMonths = adv - 1;
+            s.status = "Paid";
+          } else {
+            s.status = "Pending";
+            s.paymentMode = "";
+            s.paidDate = "";
+            s.lastPaidMonths = 1;
+            s.lastPaidAmount = 0;
+          }
+        });
         await saveAllData();
         renderOwnerDashboard();
       }
@@ -983,7 +1028,10 @@
       const pgName = pgConfig.pgName || "ApnaPG";
       const receiptId = `PG-${String(s.id).slice(-4)}`;
       const waPhone = formatIndiaPhone(s.phone);
-      const txt = encodeURIComponent(`*${pgName} - RECEIPT*\nNo: ${receiptId}\nName: ${s.name}\nRoom: ${s.room}\nRent: ₹${s.rent} (${s.paymentMode || "UPI"})\nDate: ${s.paidDate}\nStatus: PAID ✅`);
+      const months = Number(s.lastPaidMonths || 1);
+      const totalAmt = Number(s.lastPaidAmount || s.rent);
+      const adv = Number(s.advanceMonths || 0);
+      const txt = encodeURIComponent(`*${pgName} - RECEIPT*\nNo: ${receiptId}\nName: ${s.name}\nRoom: ${s.room}\nRent Paid: ₹${totalAmt} (${months} Month${months > 1 ? "s" : ""}, ${s.paymentMode || "UPI"})\n${adv > 0 ? `Advance Left: +${adv} Month(s)\n` : ""}Date: ${s.paidDate}\nStatus: PAID ✅`);
       document.getElementById("receipt-box").innerHTML = `
         <div style="background:linear-gradient(135deg,#0f172a,#1e3a8a,#0284c7);color:#fff;padding:14px;border-radius:10px;text-align:center;margin-bottom:14px;">
           <h2 style="font-size:1.15rem;font-weight:800;">${pgName}</h2>
@@ -992,7 +1040,8 @@
         <div style="font-size:0.9rem;line-height:1.9;border-bottom:1px dashed #94a3b8;padding-bottom:12px;margin-bottom:16px;">
           <div><strong>Name:</strong> ${s.name}</div>
           <div><strong>Room:</strong> ${s.room}</div>
-          <div><strong>Rent Paid:</strong> ₹${s.rent} (${s.paymentMode || "UPI"})</div>
+          <div><strong>Rent Paid:</strong> ₹${totalAmt} (${months} Month${months > 1 ? "s" : ""}, ${s.paymentMode || "UPI"})</div>
+          ${adv > 0 ? `<div><strong>Advance Remaining:</strong> +${adv} Month(s)</div>` : ""}
           <div><strong>Deposit:</strong> ₹${s.depositAmt || 0} (${s.deposit})</div>
           <div><strong>Date:</strong> ${s.paidDate}</div>
         </div>
@@ -1014,13 +1063,18 @@
       const s = students.find(x => x.id === session.studentId);
       if (!s) { logoutUser(); return; }
       const status = getRentStatus(s);
-      const activeUpi = pgConfig.upiId || "";
+      const adv = Number(s.advanceMonths || 0);
+      const lastMonths = Number(s.lastPaidMonths || 1);
+      const lastTotal = Number(s.lastPaidAmount || s.rent);
+      const activeUpi = (pgConfig.upiId || "").trim();
       const pgName = pgConfig.pgName || "ApnaPG";
-      const upiLink = `upi://pay?pa=${encodeURIComponent(activeUpi)}&pn=${encodeURIComponent(pgName)}&am=${s.rent}&cu=INR`;
+      const cleanPgName = pgName.replace(/[^a-zA-Z0-9]/g, "");
+      const upiLink = `upi://pay?pa=${activeUpi}&pn=${cleanPgName}&am=${s.rent}&cu=INR`;
       const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(upiLink)}`;
       document.getElementById("student-portal-details").innerHTML = `
         <div class="item-top">
           <div><strong>Welcome, ${s.name}</strong><span class="room-pill">Room ${s.room}</span>
+            ${adv > 0 ? `<span class="adv-pill">Adv: +${adv}M</span>` : ""}
             <div class="meta-text">Joined: ${s.joiningDate || "N/A"}<br/>Deposit: ₹${s.depositAmt || 0} (<strong>${s.deposit}</strong>)</div>
           </div>
           <span class="badge ${status === 'Paid' ? 'badge-paid' : 'badge-overdue'}">${status}</span>
@@ -1032,7 +1086,7 @@
             <div><span class="upi-chip">UPI: ${activeUpi}</span> <button class="btn-sm btn-outline" style="height:28px;" onclick="copyUpiId('${activeUpi}')">Copy</button></div>
             <a href="${upiLink}" class="btn-primary" style="display:inline-block;text-decoration:none;margin-top:12px;">Pay via UPI App</a>
           </div>` : `<div class="qr-box"><p style="color:#e11d48;font-size:0.86rem;">Owner has not added UPI ID yet.</p></div>`)
-        : `<div style="margin-top:12px;"><p style="color:#059669;font-weight:600;margin-bottom:8px;">Paid on ${s.paidDate} (${s.paymentMode || "UPI"}).</p>
+        : `<div style="margin-top:12px;"><p style="color:#059669;font-weight:600;margin-bottom:8px;">Paid ₹${lastTotal} (${lastMonths}M) on ${s.paidDate} (${s.paymentMode || "UPI"}). ${adv > 0 ? `(+${adv}M advance left)` : ""}</p>
            <button class="btn-sm btn-pdf" onclick="openReceipt(${s.id})">View PDF Receipt</button></div>`}`;
       renderStudentComplaints(s.id);
     }
