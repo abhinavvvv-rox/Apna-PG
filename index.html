@@ -909,10 +909,15 @@
             ` : ""}
             <div class="actions">
               ${currentStatus !== "Paid"
-                ? `<select id="months-${s.id}" class="mode-select" title="Select Months">
-                     <option value="1">1M</option>
-                     <option value="2">2M</option>
-                     <option value="3">3M</option>
+                ? <select id="months-${s.id}" class="mode-select" title="Select Months">
+  <option value="1">1M</option>
+  <option value="2">2M</option>
+  <option value="3">3M</option>
+  <option value="4">4M</option>
+  <option value="5">5M</option>
+  <option value="6">6M</option>
+
+                    
                    </select>
                    <select id="mode-${s.id}" class="mode-select"><option value="UPI">UPI</option><option value="Cash">Cash</option></select>
                    <button class="btn-sm btn-success" onclick="markPaid(${s.id})">Mark Paid</button>
