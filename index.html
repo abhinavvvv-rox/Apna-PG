@@ -9,58 +9,55 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f1f5f9;
-      --bg-mesh:
-        radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.22) 0px, transparent 50%),
-        radial-gradient(at 100% 0%, rgba(16, 185, 129, 0.16) 0px, transparent 48%),
-        radial-gradient(at 50% 100%, rgba(139, 92, 246, 0.14) 0px, transparent 55%),
-        linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
-      --dot-color: rgba(79, 70, 229, 0.11);
-      --card: rgba(255, 255, 255, 0.84);
-      --card-border: rgba(255, 255, 255, 0.78);
-      --inner-border: rgba(99, 102, 241, 0.13);
+      --bg: #dbeafe;
+      --bg-gradient:
+        radial-gradient(at 0% 0%, rgba(59, 130, 246, 0.35) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(16, 185, 129, 0.28) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(99, 102, 241, 0.30) 0px, transparent 50%),
+        radial-gradient(at 0% 100%, rgba(6, 182, 212, 0.26) 0px, transparent 50%),
+        linear-gradient(135deg, #eff6ff 0%, #f0fdf4 50%, #e0e7ff 100%);
+      --card: rgba(255, 255, 255, 0.86);
+      --card-border: rgba(255, 255, 255, 0.9);
+      --inner-border: rgba(99, 102, 241, 0.14);
       --text: #0f172a;
-      --muted: #64748b;
-      --input-bg: rgba(248, 250, 252, 0.92);
+      --muted: #475569;
+      --input-bg: #ffffff;
       --input-border: #cbd5e1;
-      --item-bg: rgba(255, 255, 255, 0.92);
-      --shadow: 0 12px 32px -8px rgba(30, 41, 59, 0.08), 0 4px 12px -4px rgba(79, 70, 229, 0.06);
+      --item-bg: rgba(255, 255, 255, 0.94);
+      --shadow: 0 12px 30px -8px rgba(15, 23, 42, 0.12);
     }
 
     body.dark {
-      --bg: #070b14;
-      --bg-mesh:
-        radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.28) 0px, transparent 50%),
-        radial-gradient(at 100% 10%, rgba(16, 185, 129, 0.18) 0px, transparent 45%),
-        radial-gradient(at 50% 100%, rgba(124, 58, 237, 0.2) 0px, transparent 55%),
-        linear-gradient(180deg, #070b14 0%, #0f172a 100%);
-      --dot-color: rgba(148, 163, 184, 0.09);
-      --card: rgba(17, 24, 39, 0.78);
-      --card-border: rgba(148, 163, 184, 0.14);
-      --inner-border: rgba(129, 140, 248, 0.2);
-      --text: #f1f5f9;
+      --bg: #020617;
+      --bg-gradient:
+        radial-gradient(at 10% 10%, rgba(56, 189, 248, 0.35) 0px, transparent 48%),
+        radial-gradient(at 90% 15%, rgba(16, 185, 129, 0.28) 0px, transparent 45%),
+        radial-gradient(at 80% 85%, rgba(99, 102, 241, 0.32) 0px, transparent 50%),
+        radial-gradient(at 15% 85%, rgba(168, 85, 247, 0.28) 0px, transparent 50%),
+        linear-gradient(160deg, #020617 0%, #0f172a 60%, #06283d 100%);
+      --card: rgba(15, 23, 42, 0.78);
+      --card-border: rgba(148, 163, 184, 0.18);
+      --inner-border: rgba(129, 140, 248, 0.22);
+      --text: #f8fafc;
       --muted: #94a3b8;
-      --input-bg: rgba(30, 41, 59, 0.85);
+      --input-bg: rgba(30, 41, 59, 0.86);
       --input-border: #334155;
-      --item-bg: rgba(22, 32, 51, 0.88);
-      --shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.5);
+      --item-bg: rgba(15, 23, 42, 0.9);
+      --shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.6);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; }
     body {
       background-color: var(--bg);
-      background-image:
-        radial-gradient(var(--dot-color) 1.15px, transparent 1.15px),
-        var(--bg-mesh);
-      background-size: 24px 24px, cover;
+      background-image: var(--bg-gradient);
       background-attachment: fixed;
-      color: var(--text);
-      padding-bottom: 52px;
+      background-size: cover;
       min-height: 100vh;
-      transition: background-color 0.3s ease, color 0.3s ease;
+      color: var(--text);
+      padding-bottom: 48px;
+      transition: background 0.3s ease, color 0.3s ease;
     }
 
-    /* Login Gate Screen */
     .login-wrapper {
       min-height: 100vh;
       display: flex;
@@ -73,16 +70,16 @@
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--card-border);
-      box-shadow: 0 24px 50px -12px rgba(30, 41, 59, 0.22);
+      box-shadow: 0 24px 50px -12px rgba(15, 23, 42, 0.24);
       border-radius: 22px;
       max-width: 400px;
       width: 100%;
       overflow: hidden;
     }
     .login-banner {
-      background: linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #7c3aed 100%);
+      background: linear-gradient(135deg, #0f172a 0%, #312e81 55%, #0284c7 100%);
       color: #fff;
-      padding: 28px 22px;
+      padding: 26px 22px;
       text-align: center;
       position: relative;
     }
@@ -91,7 +88,7 @@
       top: 14px;
       right: 14px;
       background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       color: #fff;
       width: 34px;
       height: 34px;
@@ -103,43 +100,42 @@
       justify-content: center;
     }
     .login-logo {
-      width: 50px; height: 50px;
-      border-radius: 15px;
+      width: 48px; height: 48px;
+      border-radius: 14px;
       background: rgba(255, 255, 255, 0.2);
       border: 1px solid rgba(255, 255, 255, 0.35);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       font-weight: 800;
       margin-bottom: 10px;
     }
-    .login-banner h2 { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; }
-    .login-banner p { font-size: 0.81rem; color: #c7d2fe; margin-top: 3px; }
-    .login-body { padding: 22px; display: flex; flex-direction: column; gap: 13px; }
+    .login-banner h2 { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.02em; }
+    .login-banner p { font-size: 0.8rem; color: #bae6fd; margin-top: 3px; }
+    .login-body { padding: 22px; display: flex; flex-direction: column; gap: 12px; }
     .login-error {
       background: #ffe4e6;
       color: #9f1239;
       font-size: 0.82rem;
       font-weight: 600;
       padding: 9px 12px;
-      border-radius: 10px;
+      border-radius: 9px;
       text-align: center;
     }
     .sync-pill {
       display: inline-block;
-      margin-top: 9px;
-      padding: 4px 12px;
+      margin-top: 8px;
+      padding: 4px 11px;
       border-radius: 99px;
       font-size: 0.72rem;
       font-weight: 700;
-      background: rgba(255,255,255,0.18);
-      color: #e0e7ff;
+      background: rgba(255,255,255,0.2);
+      color: #e0f2fe;
     }
 
-    /* Vibrant Frosted Topbar */
     .topbar {
-      background: linear-gradient(135deg, rgba(49, 46, 129, 0.94) 0%, rgba(79, 70, 229, 0.94) 55%, rgba(124, 58, 237, 0.94) 100%);
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.94) 0%, rgba(49, 46, 129, 0.94) 55%, rgba(2, 132, 199, 0.94) 100%);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       color: #fff;
@@ -150,7 +146,7 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      box-shadow: 0 8px 24px rgba(79, 70, 229, 0.25);
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.25);
     }
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand-icon {
@@ -160,8 +156,8 @@
       font-size: 1.05rem; font-weight: 800;
       border: 1px solid rgba(255, 255, 255, 0.28);
     }
-    .topbar h1 { font-size: 1.18rem; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
-    .subtitle { font-size: 0.72rem; color: #c7d2fe; font-weight: 500; }
+    .topbar h1 { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
+    .subtitle { font-size: 0.72rem; color: #bae6fd; font-weight: 500; }
 
     .nav-controls { display: flex; align-items: center; gap: 8px; }
     .theme-btn, .logout-btn {
@@ -169,26 +165,25 @@
       border: 1px solid rgba(255, 255, 255, 0.26);
       color: #fff;
       height: 34px;
-      border-radius: 10px;
+      border-radius: 9px;
       cursor: pointer;
       display: flex; align-items: center; justify-content: center;
       transition: transform 0.15s ease, background 0.2s;
     }
     .theme-btn { width: 34px; font-size: 0.95rem; }
-    .logout-btn { padding: 0 12px; font-size: 0.76rem; font-weight: 700; }
+    .logout-btn { padding: 0 11px; font-size: 0.76rem; font-weight: 700; }
     .theme-btn:hover, .logout-btn:hover { background: rgba(255, 255, 255, 0.28); transform: scale(1.03); }
 
-    .container { max-width: 660px; margin: 20px auto; padding: 0 14px; display: flex; flex-direction: column; gap: 18px; }
+    .container { max-width: 640px; margin: 20px auto; padding: 0 14px; display: flex; flex-direction: column; gap: 18px; }
     .hidden { display: none !important; }
 
-    /* Frosted Glass Cards */
     .card {
       background: var(--card);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--card-border);
       padding: 18px;
-      border-radius: 18px;
+      border-radius: 16px;
       box-shadow: var(--shadow);
       transition: background 0.3s ease, border-color 0.3s ease;
     }
@@ -202,18 +197,17 @@
       gap: 8px;
     }
 
-    /* Colored Accent Stat Cards */
     .stats-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
     .stat { position: relative; overflow: hidden; padding: 16px 14px; }
     .stat::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; }
-    .stat-total::before { background: linear-gradient(90deg, #4f46e5, #8b5cf6); }
+    .stat-total::before { background: linear-gradient(90deg, #4f46e5, #06b6d4); }
     .stat-paid::before { background: linear-gradient(90deg, #10b981, #059669); }
     .stat-pending::before { background: linear-gradient(90deg, #f43f5e, #e11d48); }
 
     .stat > span { font-size: 0.74rem; font-weight: 600; color: var(--muted); display: block; }
     .stat h2 { font-size: 1.28rem; font-weight: 800; margin-top: 6px; letter-spacing: -0.02em; }
-    .c-indigo { color: #4f46e5; }
-    body.dark .c-indigo { color: #818cf8; }
+    .c-indigo { color: #2563eb; }
+    body.dark .c-indigo { color: #60a5fa; }
     .c-green { color: #059669; }
     body.dark .c-green { color: #34d399; }
     .c-red { color: #e11d48; }
@@ -235,97 +229,88 @@
     }
     input:focus, select:focus {
       outline: none;
-      border-color: #6366f1;
-      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18);
+      border-color: #0284c7;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.2);
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+      background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
       color: #fff;
       border: none;
       padding: 12px;
-      border-radius: 11px;
+      border-radius: 10px;
       font-weight: 700;
       font-size: 0.92rem;
       cursor: pointer;
-      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.3);
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
       transition: transform 0.15s ease, box-shadow 0.2s;
     }
-    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(79, 70, 229, 0.38); }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(37, 99, 235, 0.4); }
 
-    /* Unified Button System */
     .btn-sm {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
-      height: 36px;
-      padding: 0 12px;
-      border-radius: 9px;
+      gap: 4px;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 8px;
       border: none;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 700;
       cursor: pointer;
       text-decoration: none;
       white-space: nowrap;
-      transition: transform 0.12s ease, opacity 0.2s, background 0.2s;
+      transition: transform 0.12s ease, opacity 0.2s;
     }
     .btn-sm:hover { transform: translateY(-1px); opacity: 0.94; }
-    .btn-sm:active { transform: translateY(0); }
-
     .btn-success { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
     .btn-wa { background: linear-gradient(135deg, #22c55e, #16a34a); color: #fff; }
     .btn-call { background: linear-gradient(135deg, #0ea5e9, #0284c7); color: #fff; }
-    .btn-warn { background: rgba(245, 158, 11, 0.16); color: #b45309; border: 1px solid rgba(245, 158, 11, 0.28); }
-    body.dark .btn-warn { color: #fcd34d; }
-    .btn-pdf { background: linear-gradient(135deg, #312e81, #4338ca); color: #fff; }
-    .btn-outline { background: rgba(99, 102, 241, 0.11); color: #4f46e5; border: 1px solid rgba(99, 102, 241, 0.2); }
-    body.dark .btn-outline { color: #a5b4fc; border-color: rgba(129, 140, 248, 0.25); }
-    .btn-undo { background: rgba(249, 115, 22, 0.12); color: #c2410c; border: 1px solid rgba(249, 115, 22, 0.26); }
+    .btn-pdf { background: linear-gradient(135deg, #1e293b, #334155); color: #fff; }
+    .btn-outline { background: rgba(59, 130, 246, 0.12); color: #2563eb; border: 1px solid rgba(59, 130, 246, 0.24); }
+    body.dark .btn-outline { color: #93c5fd; border-color: rgba(147, 197, 253, 0.25); }
+    .btn-undo { background: rgba(249, 115, 22, 0.14); color: #c2410c; border: 1px solid rgba(249, 115, 22, 0.28); }
     body.dark .btn-undo { color: #fdba74; }
-    .btn-danger { background: rgba(244, 63, 94, 0.12); color: #e11d48; border: 1px solid rgba(244, 63, 94, 0.24); }
+    .btn-danger { background: rgba(244, 63, 94, 0.14); color: #e11d48; border: 1px solid rgba(244, 63, 94, 0.26); }
     body.dark .btn-danger { color: #fda4af; }
 
     .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 8px; flex-wrap: wrap; }
     .section-header h3 { margin-bottom: 0; }
     .badge-info {
-      font-size: 0.73rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      background: rgba(79, 70, 229, 0.12);
-      color: #4f46e5;
+      background: rgba(2, 132, 199, 0.12);
+      color: #0369a1;
       padding: 5px 10px;
       border-radius: 99px;
     }
-    body.dark .badge-info { color: #a5b4fc; }
+    body.dark .badge-info { color: #7dd3fc; }
 
-    .list-container { display: flex; flex-direction: column; gap: 14px; }
+    .list-container { display: flex; flex-direction: column; gap: 12px; }
     .item-card {
       background: var(--item-bg);
       border: 1px solid var(--inner-border);
-      padding: 15px;
-      border-radius: 14px;
+      padding: 14px;
+      border-radius: 13px;
       display: flex;
       flex-direction: column;
-      gap: 11px;
-      transition: transform 0.15s ease, border-color 0.2s, box-shadow 0.2s;
+      gap: 10px;
+      transition: transform 0.15s ease, border-color 0.2s;
     }
-    .item-card:hover {
-      border-color: rgba(99, 102, 241, 0.42);
-      box-shadow: 0 8px 20px -8px rgba(79, 70, 229, 0.18);
-    }
-    .item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .item-card:hover { border-color: rgba(56, 189, 248, 0.5); }
+    .item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .room-pill {
       display: inline-block;
-      background: rgba(79, 70, 229, 0.12);
-      color: #4f46e5;
+      background: rgba(59, 130, 246, 0.12);
+      color: #2563eb;
       font-size: 0.71rem;
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 6px;
       margin-left: 6px;
     }
-    body.dark .room-pill { color: #a5b4fc; }
-
+    body.dark .room-pill { color: #93c5fd; }
     .enc-pill {
       display: inline-block;
       background: rgba(16, 185, 129, 0.12);
@@ -338,83 +323,22 @@
     }
     body.dark .enc-pill { color: #34d399; }
 
-    .call-due-pill {
-      display: inline-block;
-      background: #fee2e2;
-      color: #b91c1c;
-      font-size: 0.7rem;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 6px;
-      margin-top: 6px;
-    }
-    .call-info-pill {
-      display: inline-block;
-      background: rgba(14, 165, 233, 0.12);
-      color: #0369a1;
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 6px;
-      margin-top: 6px;
-    }
-    body.dark .call-info-pill { color: #7dd3fc; }
-
-    /* Clean Aligned Action Grids */
-    .call-bar {
-      background: rgba(14, 165, 233, 0.07);
-      border: 1px solid rgba(14, 165, 233, 0.2);
-      border-radius: 10px;
-      padding: 8px;
-      display: grid;
-      grid-template-columns: 1.15fr 1fr 1fr;
-      gap: 8px;
-    }
-    .primary-action-grid {
-      display: grid;
-      grid-template-columns: 84px 1fr 1.2fr;
-      gap: 8px;
-      align-items: center;
-    }
-    .paid-action-grid {
-      display: grid;
-      grid-template-columns: 1.3fr 1fr;
-      gap: 8px;
-    }
-    .utility-action-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      padding-top: 8px;
-      border-top: 1px dashed var(--inner-border);
-    }
-    .mode-select { height: 36px; padding: 0 8px; font-size: 0.78rem; border-radius: 9px; }
-
-    @media (max-width: 480px) {
-      .stats-grid-3 { gap: 8px; }
-      .stat { padding: 13px 10px; }
-      .stat h2 { font-size: 1.1rem; }
-      .primary-action-grid { grid-template-columns: 78px 1fr; }
-      .primary-action-grid .wa-span { grid-column: span 2; }
-      .call-bar { grid-template-columns: 1fr 1fr; }
-      .call-bar .call-main { grid-column: span 2; }
-    }
-
     .meta-text { font-size: 0.81rem; color: var(--muted); line-height: 1.55; margin-top: 4px; }
-    .badge { padding: 4px 10px; border-radius: 99px; font-size: 0.72rem; font-weight: 800; white-space: nowrap; letter-spacing: 0.02em; }
+    .badge { padding: 4px 10px; border-radius: 99px; font-size: 0.72rem; font-weight: 800; white-space: nowrap; }
     .badge-paid { background: #d1fae5; color: #065f46; }
     .badge-pending { background: #fef3c7; color: #92400e; }
     .badge-overdue { background: #ffe4e6; color: #9f1239; }
 
     .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .mode-select { width: auto; height: 34px; padding: 0 8px; font-size: 0.77rem; border-radius: 8px; }
 
     .qr-box {
       text-align: center;
       background: var(--input-bg);
       padding: 16px;
-      border-radius: 14px;
+      border-radius: 12px;
       margin: 14px 0;
-      border: 1.5px dashed #818cf8;
+      border: 1.5px dashed #38bdf8;
     }
     .qr-box img {
       width: 155px; height: 155px;
@@ -425,27 +349,26 @@
       background: #fff;
       box-shadow: 0 4px 12px rgba(0,0,0,0.08);
     }
-
     .upi-chip {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(79, 70, 229, 0.1);
-      color: #4f46e5;
+      background: rgba(59, 130, 246, 0.12);
+      color: #2563eb;
       padding: 5px 10px;
       border-radius: 8px;
       font-size: 0.8rem;
       font-weight: 700;
       margin-top: 6px;
     }
-    body.dark .upi-chip { color: #a5b4fc; }
+    body.dark .upi-chip { color: #93c5fd; }
 
     .empty-state { text-align: center; color: var(--muted); font-size: 0.88rem; padding: 20px 0; }
 
     .modal {
       position: fixed; inset: 0;
       background: rgba(15, 23, 42, 0.72);
-      backdrop-filter: blur(5px);
+      backdrop-filter: blur(4px);
       display: flex; align-items: center; justify-content: center;
       padding: 16px; z-index: 50;
     }
@@ -453,10 +376,10 @@
       background: #ffffff;
       color: #0f172a;
       padding: 24px;
-      border-radius: 18px;
+      border-radius: 16px;
       max-width: 400px;
       width: 100%;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
     }
 
     @media print {
@@ -469,7 +392,6 @@
 </head>
 <body>
 
-  <!-- LOGIN LOCK SCREEN -->
   <section id="login-screen" class="login-wrapper">
     <div class="login-card">
       <div class="login-banner">
@@ -494,7 +416,6 @@
     </div>
   </section>
 
-  <!-- MAIN APP (HIDDEN UNTIL LOGIN) -->
   <div id="app-shell" class="hidden">
     <header class="topbar no-print">
       <div class="brand">
@@ -510,7 +431,6 @@
       </div>
     </header>
 
-    <!-- OWNER VIEW -->
     <main id="owner-view" class="container hidden no-print">
       <section class="stats-grid-3">
         <div class="card stat stat-total">
@@ -527,7 +447,6 @@
         </div>
       </section>
 
-      <!-- OWNER UPI, PG & PASSWORD SETTINGS -->
       <section class="card">
         <div class="section-header" style="margin-bottom:10px;">
           <h3>⚙️ PG, UPI & Owner Password</h3>
@@ -575,8 +494,8 @@
         <div class="section-header">
           <h3>📋 Student Records</h3>
           <div style="display:flex; gap:6px; align-items:center;">
-            <span class="badge-info">Calls: 4, 6, 8, 10</span>
-            <button class="btn-sm btn-outline" style="height:30px; font-size:0.73rem;" onclick="resetNewMonth()" title="Start New Month">New Month</button>
+            <span class="badge-info">Due: 10th</span>
+            <button class="btn-sm btn-outline" style="height:30px;" onclick="resetNewMonth()">New Month</button>
           </div>
         </div>
         <div class="filter-row">
@@ -584,7 +503,6 @@
           <select id="status-filter" onchange="renderOwnerDashboard()">
             <option value="ALL">All Status</option>
             <option value="Pending">Pending / Overdue</option>
-            <option value="CallDue">📞 Call Due Today</option>
             <option value="Paid">Paid</option>
           </select>
         </div>
@@ -597,11 +515,9 @@
       </section>
     </main>
 
-    <!-- STUDENT PERSONAL VIEW -->
     <main id="student-view" class="container hidden no-print">
       <section id="student-portal-details" class="card"></section>
 
-      <!-- STUDENT PERSONAL PASSWORD CHANGE -->
       <section class="card">
         <h3>🔐 Change Your Private Password</h3>
         <form id="student-pass-form" class="row-2">
@@ -632,12 +548,10 @@
     </main>
   </div>
 
-  <!-- RECEIPT MODAL -->
   <div id="receipt-modal" class="modal hidden">
     <div class="modal-content" id="receipt-box"></div>
   </div>
 
-  <!-- FIREBASE REAL-TIME CLOUD SYNC + SHA-256 AUTH + AUTO +91 + SMART CALL + UNDO -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -654,54 +568,11 @@
 
     const COMMON_USERNAME = "ApnaPG";
     const ONE_DAY_MS = 24 * 60 * 60 * 1000;
-    const CALL_SCHEDULE_DAYS = [4, 6, 8, 10];
 
     function formatIndiaPhone(phone) {
       const digits = String(phone || "").replace(/\D/g, "");
       if (digits.length === 10) return `91${digits}`;
       return digits;
-    }
-
-    function getTodayIso() {
-      const d = new Date();
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-    }
-
-    function getCallScheduleInfo(student) {
-      if (student.status === "Paid") return { isDue: false, label: "", nextText: "" };
-      const todayDate = new Date().getDate();
-      const todayIso = getTodayIso();
-      const lastCallDate = student.lastCallDate || "";
-      const lastCallStatus = student.lastCallStatus || "";
-      const callAttempts = student.callAttempts || 0;
-
-      const isScheduledDay = CALL_SCHEDULE_DAYS.includes(todayDate);
-      const alreadyHandledToday = (lastCallDate === todayIso && lastCallStatus === "Picked Up");
-      const triedNoAnswerToday = (lastCallDate === todayIso && lastCallStatus === "No Answer");
-
-      const nextDay = CALL_SCHEDULE_DAYS.find(day => day > todayDate);
-      const nextText = nextDay ? `Next call: ${nextDay}th` : (todayDate < 4 ? "Next call: 4th" : "Past 10th (Overdue)");
-
-      if (isScheduledDay && !alreadyHandledToday) {
-        if (triedNoAnswerToday) {
-          return {
-            isDue: true,
-            label: `📞 No Answer Today (${callAttempts} tries) • ${nextText}`,
-            badgeType: "info"
-          };
-        }
-        return {
-          isDue: true,
-          label: `📞 Call Due Today (${todayDate}th)${callAttempts > 0 ? ` • Attempt #${callAttempts + 1}` : ""}`,
-          badgeType: "due"
-        };
-      }
-
-      if (alreadyHandledToday) {
-        return { isDue: false, label: `✅ Called Today (Picked Up)`, badgeType: "info" };
-      }
-
-      return { isDue: false, label: `🗓️ ${nextText}${callAttempts > 0 ? ` • Missed: ${callAttempts}` : ""}`, badgeType: "info" };
     }
 
     async function hashPassword(plainText) {
@@ -715,51 +586,36 @@
     async function verifyPassword(enteredPlain, storedSecret) {
       if (!storedSecret) return false;
       if (storedSecret.startsWith("sha256:")) {
-        const enteredHash = await hashPassword(enteredPlain);
-        return enteredHash === storedSecret;
+        return (await hashPassword(enteredPlain)) === storedSecret;
       }
       return enteredPlain === storedSecret;
     }
 
-    let pgConfig = JSON.parse(localStorage.getItem("pg_cloud_config")) || {
-      pgName: "ApnaPG",
-      upiId: "",
-      ownerPass: "owner123"
-    };
+    let pgConfig = JSON.parse(localStorage.getItem("pg_cloud_config")) || { pgName: "ApnaPG", upiId: "", ownerPass: "owner123" };
     let students = JSON.parse(localStorage.getItem("pg_cloud_students")) || [];
     let complaints = JSON.parse(localStorage.getItem("pg_cloud_complaints")) || [];
 
     let db = null;
     let isCloudActive = false;
-    const isFirebaseConfigured = FIREBASE_CONFIG.apiKey && !FIREBASE_CONFIG.apiKey.includes("PASTE_");
-
     const syncPill = document.getElementById("cloud-status-pill");
-    if (isFirebaseConfigured) {
-      try {
-        const app = initializeApp(FIREBASE_CONFIG);
-        db = getFirestore(app);
-        isCloudActive = true;
-        syncPill.innerText = "🟢 Live Cloud Sync Active";
-
-        onSnapshot(doc(db, "pg_app", "main_data"), (snap) => {
-          if (snap.exists()) {
-            const data = snap.data();
-            if (data.pgConfig) pgConfig = data.pgConfig;
-            if (data.students) students = data.students;
-            if (data.complaints) complaints = data.complaints;
-
-            localStorage.setItem("pg_cloud_config", JSON.stringify(pgConfig));
-            localStorage.setItem("pg_cloud_students", JSON.stringify(students));
-            localStorage.setItem("pg_cloud_complaints", JSON.stringify(complaints));
-
-            refreshActiveScreen();
-          }
-        });
-      } catch (err) {
-        console.error("Firebase init error:", err);
-        syncPill.innerText = "🟡 Local Mode";
-      }
-    } else {
+    try {
+      const app = initializeApp(FIREBASE_CONFIG);
+      db = getFirestore(app);
+      isCloudActive = true;
+      syncPill.innerText = "🟢 Live Cloud Sync Active";
+      onSnapshot(doc(db, "pg_app", "main_data"), (snap) => {
+        if (snap.exists()) {
+          const data = snap.data();
+          if (data.pgConfig) pgConfig = data.pgConfig;
+          if (data.students) students = data.students;
+          if (data.complaints) complaints = data.complaints;
+          localStorage.setItem("pg_cloud_config", JSON.stringify(pgConfig));
+          localStorage.setItem("pg_cloud_students", JSON.stringify(students));
+          localStorage.setItem("pg_cloud_complaints", JSON.stringify(complaints));
+          refreshActiveScreen();
+        }
+      });
+    } catch (err) {
       syncPill.innerText = "🟡 Local Mode";
     }
 
@@ -767,18 +623,10 @@
       localStorage.setItem("pg_cloud_config", JSON.stringify(pgConfig));
       localStorage.setItem("pg_cloud_students", JSON.stringify(students));
       localStorage.setItem("pg_cloud_complaints", JSON.stringify(complaints));
-
       if (isCloudActive && db) {
         try {
-          await setDoc(doc(db, "pg_app", "main_data"), {
-            pgConfig,
-            students,
-            complaints,
-            updatedAt: Date.now()
-          });
-        } catch (err) {
-          console.error("Cloud sync failed:", err);
-        }
+          await setDoc(doc(db, "pg_app", "main_data"), { pgConfig, students, complaints, updatedAt: Date.now() });
+        } catch (err) { console.error(err); }
       }
     }
 
@@ -786,10 +634,8 @@
       const isDark = localStorage.getItem("pg_theme") === "dark";
       document.body.classList.toggle("dark", isDark);
       const icon = isDark ? "☀️" : "🌙";
-      const mainBtn = document.getElementById("theme-toggle");
-      const loginBtn = document.getElementById("login-theme-toggle");
-      if (mainBtn) mainBtn.innerText = icon;
-      if (loginBtn) loginBtn.innerText = icon;
+      document.getElementById("theme-toggle").innerText = icon;
+      document.getElementById("login-theme-toggle").innerText = icon;
     }
     applySavedTheme();
 
@@ -797,16 +643,14 @@
       const isDark = document.body.classList.toggle("dark");
       localStorage.setItem("pg_theme", isDark ? "dark" : "light");
       const icon = isDark ? "☀️" : "🌙";
-      const mainBtn = document.getElementById("theme-toggle");
-      const loginBtn = document.getElementById("login-theme-toggle");
-      if (mainBtn) mainBtn.innerText = icon;
-      if (loginBtn) loginBtn.innerText = icon;
+      document.getElementById("theme-toggle").innerText = icon;
+      document.getElementById("login-theme-toggle").innerText = icon;
     };
 
-    async function isPasswordTaken(plainPass, excludeStudentId = null) {
+    async function isPasswordTaken(plainPass, excludeId = null) {
       if (await verifyPassword(plainPass, pgConfig.ownerPass || "owner123")) return true;
       for (const s of students) {
-        if (excludeStudentId && s.id === excludeStudentId) continue;
+        if (excludeId && s.id === excludeId) continue;
         if (await verifyPassword(plainPass, s.password)) return true;
       }
       return false;
@@ -814,45 +658,38 @@
 
     document.getElementById("login-form").addEventListener("submit", async e => {
       e.preventDefault();
-      const enteredUser = document.getElementById("login-username").value.trim().toLowerCase();
-      const enteredPass = document.getElementById("login-password").value.trim();
-      const errBox = document.getElementById("login-error");
-
-      const validUser = enteredUser === COMMON_USERNAME.toLowerCase() || enteredUser === (pgConfig.pgName || "").toLowerCase();
-      if (!validUser) {
-        errBox.innerText = "Invalid Website Username!";
-        errBox.classList.remove("hidden");
+      const u = document.getElementById("login-username").value.trim().toLowerCase();
+      const p = document.getElementById("login-password").value.trim();
+      const err = document.getElementById("login-error");
+      if (u !== COMMON_USERNAME.toLowerCase() && u !== (pgConfig.pgName || "").toLowerCase()) {
+        err.innerText = "Invalid Website Username!";
+        err.classList.remove("hidden");
         return;
       }
-
-      if (await verifyPassword(enteredPass, pgConfig.ownerPass || "owner123")) {
+      if (await verifyPassword(p, pgConfig.ownerPass || "owner123")) {
         sessionStorage.setItem("pg_session", JSON.stringify({ role: "owner" }));
-        errBox.classList.add("hidden");
+        err.classList.add("hidden");
         openPortal();
         return;
       }
-
       for (const s of students) {
-        if (await verifyPassword(enteredPass, s.password)) {
+        if (await verifyPassword(p, s.password)) {
           sessionStorage.setItem("pg_session", JSON.stringify({ role: "student", studentId: s.id }));
-          errBox.classList.add("hidden");
+          err.classList.add("hidden");
           openPortal();
           return;
         }
       }
-
-      errBox.innerText = "Incorrect Password! Try again.";
-      errBox.classList.remove("hidden");
+      err.innerText = "Incorrect Password! Try again.";
+      err.classList.remove("hidden");
     });
 
     function openPortal() {
       const session = JSON.parse(sessionStorage.getItem("pg_session") || "null");
       if (!session) return;
-
       document.getElementById("login-screen").classList.add("hidden");
       document.getElementById("app-shell").classList.remove("hidden");
       document.getElementById("header-pg-name").innerText = pgConfig.pgName || "ApnaPG";
-
       if (session.role === "owner") {
         document.getElementById("header-role-sub").innerText = "Owner Admin Portal";
         document.getElementById("owner-view").classList.remove("hidden");
@@ -884,22 +721,14 @@
 
     function cleanupResolvedComplaints() {
       const now = Date.now();
-      const beforeCount = complaints.length;
-      complaints = complaints.filter(c => {
-        if (c.status === "Resolved" && c.resolvedAt) {
-          return (now - c.resolvedAt) < ONE_DAY_MS;
-        }
-        return true;
-      });
-      if (complaints.length !== beforeCount) {
-        saveAllData();
-      }
+      const before = complaints.length;
+      complaints = complaints.filter(c => !(c.status === "Resolved" && c.resolvedAt && (now - c.resolvedAt) >= ONE_DAY_MS));
+      if (complaints.length !== before) saveAllData();
     }
 
-    function getRentStatus(student) {
-      if (student.status === "Paid") return "Paid";
-      const today = new Date().getDate();
-      return today > 10 ? "Overdue" : "Pending";
+    function getRentStatus(s) {
+      if (s.status === "Paid") return "Paid";
+      return new Date().getDate() > 10 ? "Overdue" : "Pending";
     }
 
     function loadSettingsUI() {
@@ -907,7 +736,6 @@
       document.getElementById("cfg-pg-name").value = pgConfig.pgName || "ApnaPG";
       document.getElementById("cfg-upi-id").value = pgConfig.upiId || "";
       document.getElementById("cfg-owner-pass").value = "";
-
       const badge = document.getElementById("upi-status-badge");
       if (pgConfig.upiId && pgConfig.upiId.includes("@")) {
         badge.innerText = `UPI Active: ${pgConfig.upiId}`;
@@ -925,45 +753,18 @@
       const nameVal = document.getElementById("cfg-pg-name").value.trim();
       const upiVal = document.getElementById("cfg-upi-id").value.trim();
       const newOwnerPass = document.getElementById("cfg-owner-pass").value.trim();
-
-      if (!upiVal.includes("@")) {
-        alert("Please enter a valid UPI ID (e.g., 9876543210@ybl or name@okicici).");
-        return;
-      }
-
-      let finalOwnerPass = pgConfig.ownerPass || "owner123";
+      if (!upiVal.includes("@")) { alert("Enter a valid UPI ID."); return; }
+      let finalPass = pgConfig.ownerPass || "owner123";
       if (newOwnerPass) {
-        if (newOwnerPass.length < 4) {
-          alert("Owner password must be at least 4 characters.");
-          return;
-        }
-        for (const s of students) {
-          if (await verifyPassword(newOwnerPass, s.password)) {
-            alert("This password matches a student's password. Choose a different owner password.");
-            return;
-          }
-        }
-        finalOwnerPass = await hashPassword(newOwnerPass);
+        if (newOwnerPass.length < 4) { alert("Password must be 4+ characters."); return; }
+        finalPass = await hashPassword(newOwnerPass);
       }
-
-      pgConfig = { pgName: nameVal || "ApnaPG", upiId: upiVal, ownerPass: finalOwnerPass };
+      pgConfig = { pgName: nameVal || "ApnaPG", upiId: upiVal, ownerPass: finalPass };
       await saveAllData();
       loadSettingsUI();
       renderOwnerDashboard();
-      alert("PG & UPI settings saved securely!");
+      alert("Settings saved!");
     });
-
-    window.logCallStatus = async function(id, outcome) {
-      const s = students.find(x => x.id === id);
-      if (!s) return;
-      s.lastCallDate = getTodayIso();
-      s.lastCallStatus = outcome;
-      if (outcome === "No Answer") {
-        s.callAttempts = (s.callAttempts || 0) + 1;
-      }
-      await saveAllData();
-      renderOwnerDashboard();
-    };
 
     window.renderOwnerDashboard = function() {
       loadSettingsUI();
@@ -971,40 +772,24 @@
       const list = document.getElementById("student-list");
       const query = (document.getElementById("search-input").value || "").toLowerCase();
       const filter = document.getElementById("status-filter").value || "ALL";
-
       list.innerHTML = "";
       let collected = 0, pending = 0, paidCount = 0, pendingCount = 0;
-
       const activeUpi = pgConfig.upiId || "pgowner@upi";
       const activePgName = pgConfig.pgName || "ApnaPG";
 
       students.forEach(s => {
         const currentStatus = getRentStatus(s);
-        const callInfo = getCallScheduleInfo(s);
-
-        if (currentStatus === "Paid") {
-          collected += Number(s.rent);
-          paidCount++;
-        } else {
-          pending += Number(s.rent);
-          pendingCount++;
-        }
+        if (currentStatus === "Paid") { collected += Number(s.rent); paidCount++; }
+        else { pending += Number(s.rent); pendingCount++; }
 
         const matchesSearch = s.name.toLowerCase().includes(query) || s.room.toLowerCase().includes(query);
-        const matchesFilter = filter === "ALL"
-          || (filter === "Paid" && currentStatus === "Paid")
-          || (filter === "Pending" && currentStatus !== "Paid")
-          || (filter === "CallDue" && callInfo.isDue);
+        const matchesFilter = filter === "ALL" || (filter === "Paid" && currentStatus === "Paid") || (filter === "Pending" && currentStatus !== "Paid");
         if (!matchesSearch || !matchesFilter) return;
 
         const badgeClass = currentStatus === "Paid" ? "badge-paid" : (currentStatus === "Overdue" ? "badge-overdue" : "badge-pending");
-        const upiLink = `upi://pay?pa=${encodeURIComponent(activeUpi)}&pn=${encodeURIComponent(activePgName)}&am=${s.rent}&cu=INR`;
-        const waMsg = encodeURIComponent(
-          `Hi ${s.name}, your ${activePgName} rent of ₹${s.rent} (${currentStatus}) is due.\n\nLogin Username: ${COMMON_USERNAME}\nUse your private password to check QR & receipt.\nUPI ID: ${activeUpi}\nPay Direct: ${upiLink}`
-        );
-
         const waPhone = formatIndiaPhone(s.phone);
-        const telHref = `tel:+${waPhone}`;
+        const upiLink = `upi://pay?pa=${encodeURIComponent(activeUpi)}&pn=${encodeURIComponent(activePgName)}&am=${s.rent}&cu=INR`;
+        const waMsg = encodeURIComponent(`Hi ${s.name}, your ${activePgName} rent of ₹${s.rent} (${currentStatus}) is due.\n\nLogin: ${COMMON_USERNAME}\nUPI: ${activeUpi}\nPay: ${upiLink}`);
 
         list.innerHTML += `
           <div class="item-card">
@@ -1015,40 +800,18 @@
                   Mob: +${waPhone} • Joined: ${s.joiningDate || "N/A"}<br/>
                   Rent: <strong>₹${s.rent}</strong> ${s.paymentMode ? `(${s.paymentMode})` : ""} • Deposit: ₹${s.depositAmt || 0} (<strong>${s.deposit}</strong>)
                 </div>
-                ${currentStatus !== "Paid" ? `
-                  <div>
-                    <span class="${callInfo.badgeType === 'due' ? 'call-due-pill' : 'call-info-pill'}">${callInfo.label}</span>
-                  </div>
-                ` : ""}
               </div>
               <span class="badge ${badgeClass}">${currentStatus}</span>
             </div>
-
-            ${currentStatus !== "Paid" ? `
-              <div class="call-bar">
-                <a href="${telHref}" class="btn-sm btn-call call-main">📞 Call Now</a>
-                <button class="btn-sm btn-warn" onclick="logCallStatus(${s.id}, 'No Answer')">No Answer</button>
-                <button class="btn-sm btn-success" onclick="logCallStatus(${s.id}, 'Picked Up')">Picked Up</button>
-              </div>
-            ` : ""}
-
-            ${currentStatus !== "Paid" ? `
-              <div class="primary-action-grid">
-                <select id="mode-${s.id}" class="mode-select">
-                  <option value="UPI">UPI</option>
-                  <option value="Cash">Cash</option>
-                </select>
-                <button class="btn-sm btn-success" onclick="markPaid(${s.id})">Mark Paid</button>
-                <a href="https://wa.me/${waPhone}?text=${waMsg}" target="_blank" class="btn-sm btn-wa wa-span">WhatsApp Reminder</a>
-              </div>
-            ` : `
-              <div class="paid-action-grid">
-                <button class="btn-sm btn-pdf" onclick="openReceipt(${s.id})">📄 PDF / Receipt</button>
-                <button class="btn-sm btn-undo" onclick="undoPaid(${s.id})">↩ Undo Paid</button>
-              </div>
-            `}
-
-            <div class="utility-action-grid">
+            <div class="actions">
+              ${currentStatus !== "Paid"
+                ? `<select id="mode-${s.id}" class="mode-select"><option value="UPI">UPI</option><option value="Cash">Cash</option></select>
+                   <button class="btn-sm btn-success" onclick="markPaid(${s.id})">Mark Paid</button>
+                   <a href="https://wa.me/${waPhone}?text=${waMsg}" target="_blank" class="btn-sm btn-wa">WhatsApp</a>
+                   <a href="tel:+${waPhone}" class="btn-sm btn-call">Call</a>`
+                : `<button class="btn-sm btn-pdf" onclick="openReceipt(${s.id})">PDF / Receipt</button>
+                   <button class="btn-sm btn-undo" onclick="undoPaid(${s.id})">↩ Undo Paid</button>`
+              }
               ${s.deposit === "Pending"
                 ? `<button class="btn-sm btn-outline" onclick="markDepositPaid(${s.id})">Deposit Paid</button>`
                 : `<button class="btn-sm btn-undo" onclick="undoDeposit(${s.id})">↩ Undo Dep.</button>`
@@ -1060,10 +823,7 @@
         `;
       });
 
-      if (list.innerHTML === "") {
-        list.innerHTML = `<div class="empty-state">No matching student records found.</div>`;
-      }
-
+      if (list.innerHTML === "") list.innerHTML = `<div class="empty-state">No student records yet.</div>`;
       document.getElementById("total-students").innerText = students.length;
       document.getElementById("paid-count").innerText = paidCount;
       document.getElementById("pending-count").innerText = pendingCount;
@@ -1076,22 +836,9 @@
       e.preventDefault();
       const passInput = document.getElementById("s-password").value.trim();
       const formattedPhone = formatIndiaPhone(document.getElementById("s-phone").value.trim());
-
-      if (formattedPhone.length < 10) {
-        alert("Please enter a valid 10-digit mobile number.");
-        return;
-      }
-      if (passInput.length < 4) {
-        alert("Password must be at least 4 characters.");
-        return;
-      }
-      if (await isPasswordTaken(passInput)) {
-        alert("This password is not available. Please set a different initial password.");
-        return;
-      }
-
-      const hashedPass = await hashPassword(passInput);
-
+      if (formattedPhone.length < 10) { alert("Enter valid 10-digit mobile number."); return; }
+      if (passInput.length < 4) { alert("Password must be 4+ characters."); return; }
+      if (await isPasswordTaken(passInput)) { alert("Password already in use."); return; }
       students.push({
         id: Date.now(),
         name: document.getElementById("s-name").value.trim(),
@@ -1101,37 +848,15 @@
         rent: Number(document.getElementById("s-rent").value),
         depositAmt: Number(document.getElementById("s-deposit-amt").value),
         deposit: document.getElementById("s-deposit").value,
-        password: hashedPass,
+        password: await hashPassword(passInput),
         status: "Pending",
         paymentMode: "",
-        paidDate: "",
-        lastCallDate: "",
-        lastCallStatus: "",
-        callAttempts: 0
+        paidDate: ""
       });
       await saveAllData();
       e.target.reset();
       renderOwnerDashboard();
     });
-
-    window.resetStudentPassword = async function(id) {
-      const s = students.find(x => x.id === id);
-      if (!s) return;
-      const tempPass = prompt(`Set a new temporary password for ${s.name} (Room ${s.room}):\n(Ask the student to change it after logging in)`);
-      if (!tempPass) return;
-      const trimmed = tempPass.trim();
-      if (trimmed.length < 4) {
-        alert("Temporary password must be at least 4 characters.");
-        return;
-      }
-      if (await isPasswordTaken(trimmed, s.id)) {
-        alert("This password is already in use. Please enter a different temporary password.");
-        return;
-      }
-      s.password = await hashPassword(trimmed);
-      await saveAllData();
-      alert(`Password reset for ${s.name}! Share the temporary password "${trimmed}" with them so they can log in and set their own.`);
-    };
 
     window.markPaid = async function(id) {
       const s = students.find(x => x.id === id);
@@ -1146,11 +871,9 @@
       }
     };
 
-    // Undo accidental Mark Paid
     window.undoPaid = async function(id) {
       const s = students.find(x => x.id === id);
-      if (!s) return;
-      if (confirm(`Undo rent payment for ${s.name} (Room ${s.room})? Status will revert to Pending.`)) {
+      if (s && confirm(`Undo rent payment for ${s.name}? Status will return to Pending.`)) {
         s.status = "Pending";
         s.paymentMode = "";
         s.paidDate = "";
@@ -1161,26 +884,31 @@
 
     window.markDepositPaid = async function(id) {
       const s = students.find(x => x.id === id);
-      if (s) {
-        s.deposit = "Paid";
-        await saveAllData();
-        renderOwnerDashboard();
-      }
+      if (s) { s.deposit = "Paid"; await saveAllData(); renderOwnerDashboard(); }
     };
 
-    // Undo accidental Deposit Paid
     window.undoDeposit = async function(id) {
       const s = students.find(x => x.id === id);
-      if (!s) return;
-      if (confirm(`Undo deposit status for ${s.name} (Room ${s.room})? Deposit will revert to Pending.`)) {
+      if (s && confirm(`Undo deposit status for ${s.name}?`)) {
         s.deposit = "Pending";
         await saveAllData();
         renderOwnerDashboard();
       }
     };
 
+    window.resetStudentPassword = async function(id) {
+      const s = students.find(x => x.id === id);
+      if (!s) return;
+      const tempPass = prompt(`Set new temporary password for ${s.name}:`);
+      if (!tempPass || tempPass.trim().length < 4) return;
+      if (await isPasswordTaken(tempPass.trim(), s.id)) { alert("Password already in use."); return; }
+      s.password = await hashPassword(tempPass.trim());
+      await saveAllData();
+      alert(`Password reset! Temporary password: ${tempPass.trim()}`);
+    };
+
     window.deleteStudent = async function(id) {
-      if (confirm("Are you sure you want to delete this student record?")) {
+      if (confirm("Delete this student record?")) {
         students = students.filter(x => x.id !== id);
         await saveAllData();
         renderOwnerDashboard();
@@ -1188,16 +916,8 @@
     };
 
     window.resetNewMonth = async function() {
-      if (students.length === 0) return;
-      if (confirm("Start a new month? All students' rent status & call logs will reset to Pending.")) {
-        students.forEach(s => {
-          s.status = "Pending";
-          s.paymentMode = "";
-          s.paidDate = "";
-          s.lastCallDate = "";
-          s.lastCallStatus = "";
-          s.callAttempts = 0;
-        });
+      if (students.length && confirm("Start new month? All rents will reset to Pending.")) {
+        students.forEach(s => { s.status = "Pending"; s.paymentMode = ""; s.paidDate = ""; });
         await saveAllData();
         renderOwnerDashboard();
       }
@@ -1206,212 +926,112 @@
     window.openReceipt = function(id) {
       const s = students.find(x => x.id === id);
       if (!s) return;
-      const activePgName = pgConfig.pgName || "ApnaPG";
+      const pgName = pgConfig.pgName || "ApnaPG";
       const receiptId = `PG-${String(s.id).slice(-4)}`;
       const waPhone = formatIndiaPhone(s.phone);
-      const receiptText = encodeURIComponent(
-        `*${activePgName} - RENT RECEIPT*\nReceipt No: ${receiptId}\nName: ${s.name}\nRoom: ${s.room}\nAmount Paid: ₹${s.rent} (${s.paymentMode || "UPI"})\nDeposit: ₹${s.depositAmt || 0} (${s.deposit})\nDate: ${s.paidDate}\nStatus: PAID ✅`
-      );
-
+      const txt = encodeURIComponent(`*${pgName} - RECEIPT*\nNo: ${receiptId}\nName: ${s.name}\nRoom: ${s.room}\nRent: ₹${s.rent} (${s.paymentMode || "UPI"})\nDate: ${s.paidDate}\nStatus: PAID ✅`);
       document.getElementById("receipt-box").innerHTML = `
-        <div style="background:linear-gradient(135deg,#312e81,#4f46e5); color:#fff; padding:14px; border-radius:10px; text-align:center; margin-bottom:14px;">
-          <h2 style="font-size:1.15rem; font-weight:800;">${activePgName}</h2>
-          <p style="font-size:0.78rem; color:#c7d2fe;">Official Digital Rent Receipt • #${receiptId}</p>
+        <div style="background:linear-gradient(135deg,#0f172a,#312e81,#0284c7);color:#fff;padding:14px;border-radius:10px;text-align:center;margin-bottom:14px;">
+          <h2 style="font-size:1.15rem;font-weight:800;">${pgName}</h2>
+          <p style="font-size:0.78rem;color:#bae6fd;">Official Rent Receipt • #${receiptId}</p>
         </div>
-        <div style="text-align:left; font-size:0.9rem; line-height:1.95; border-bottom:1px dashed #94a3b8; padding-bottom:12px; margin-bottom:16px;">
-          <div><strong>Student Name:</strong> ${s.name}</div>
-          <div><strong>Room Number:</strong> ${s.room}</div>
-          <div><strong>Joining Date:</strong> ${s.joiningDate || "N/A"}</div>
+        <div style="font-size:0.9rem;line-height:1.9;border-bottom:1px dashed #94a3b8;padding-bottom:12px;margin-bottom:16px;">
+          <div><strong>Name:</strong> ${s.name}</div>
+          <div><strong>Room:</strong> ${s.room}</div>
           <div><strong>Rent Paid:</strong> ₹${s.rent} (${s.paymentMode || "UPI"})</div>
-          <div><strong>Security Deposit:</strong> ₹${s.depositAmt || 0} (${s.deposit})</div>
-          <div><strong>Payment Date:</strong> ${s.paidDate}</div>
-          <div><strong>Status:</strong> <span style="color:#059669; font-weight:800;">PAID</span></div>
+          <div><strong>Deposit:</strong> ₹${s.depositAmt || 0} (${s.deposit})</div>
+          <div><strong>Date:</strong> ${s.paidDate}</div>
         </div>
         <div class="actions no-print" style="justify-content:center;">
-          <button class="btn-sm btn-pdf" onclick="window.print()">Download / Print PDF</button>
-          <a href="https://wa.me/${waPhone}?text=${receiptText}" target="_blank" class="btn-sm btn-wa">Share on WhatsApp</a>
+          <button class="btn-sm btn-pdf" onclick="window.print()">Print PDF</button>
+          <a href="https://wa.me/${waPhone}?text=${txt}" target="_blank" class="btn-sm btn-wa">WhatsApp</a>
           <button class="btn-sm btn-outline" onclick="closeReceipt()">Close</button>
-        </div>
-      `;
+        </div>`;
       document.getElementById("receipt-modal").classList.remove("hidden");
     };
 
-    window.closeReceipt = function() {
-      document.getElementById("receipt-modal").classList.add("hidden");
-    };
-
-    window.copyUpiId = function(upi) {
-      navigator.clipboard.writeText(upi).then(() => {
-        alert(`UPI ID copied: ${upi}`);
-      });
-    };
+    window.closeReceipt = () => document.getElementById("receipt-modal").classList.add("hidden");
+    window.copyUpiId = (u) => navigator.clipboard.writeText(u).then(() => alert(`Copied: ${u}`));
 
     function renderStudentPortal() {
       cleanupResolvedComplaints();
       const session = JSON.parse(sessionStorage.getItem("pg_session") || "null");
       if (!session || session.role !== "student") return;
-
       const s = students.find(x => x.id === session.studentId);
-      if (!s) {
-        alert("Your student record was removed by the owner.");
-        logoutUser();
-        return;
-      }
-
+      if (!s) { logoutUser(); return; }
       const status = getRentStatus(s);
       const activeUpi = pgConfig.upiId || "";
-      const activePgName = pgConfig.pgName || "ApnaPG";
-      const upiLink = `upi://pay?pa=${encodeURIComponent(activeUpi)}&pn=${encodeURIComponent(activePgName)}&am=${s.rent}&cu=INR`;
+      const pgName = pgConfig.pgName || "ApnaPG";
+      const upiLink = `upi://pay?pa=${encodeURIComponent(activeUpi)}&pn=${encodeURIComponent(pgName)}&am=${s.rent}&cu=INR`;
       const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(upiLink)}`;
-
       document.getElementById("student-portal-details").innerHTML = `
         <div class="item-top">
-          <div>
-            <strong>Welcome, ${s.name}</strong><span class="room-pill">Room ${s.room}</span>
-            <div class="meta-text">
-              Joined: ${s.joiningDate || "N/A"}<br/>
-              Deposit: ₹${s.depositAmt || 0} (<strong>${s.deposit}</strong>)
-            </div>
+          <div><strong>Welcome, ${s.name}</strong><span class="room-pill">Room ${s.room}</span>
+            <div class="meta-text">Joined: ${s.joiningDate || "N/A"}<br/>Deposit: ₹${s.depositAmt || 0} (<strong>${s.deposit}</strong>)</div>
           </div>
           <span class="badge ${status === 'Paid' ? 'badge-paid' : 'badge-overdue'}">${status}</span>
         </div>
-        ${status !== "Paid" ? (
-          activeUpi ? `
-            <div class="qr-box">
-              <p style="font-size:0.86rem;">Scan QR or pay <strong>₹${s.rent}</strong> via any UPI app</p>
-              <img src="${qrUrl}" alt="UPI QR Code" />
-              <div>
-                <span class="upi-chip">UPI: ${activeUpi}</span>
-                <button class="btn-sm btn-outline" style="margin-left:4px; height:30px;" onclick="copyUpiId('${activeUpi}')">Copy</button>
-              </div>
-              <a href="${upiLink}" class="btn-primary" style="display:inline-block; text-decoration:none; margin-top:12px;">Pay via UPI App</a>
-            </div>
-          ` : `
-            <div class="qr-box">
-              <p style="font-size:0.86rem; color:#e11d48; font-weight:600;">Owner has not added their UPI ID yet. Please ask the owner to update PG & Payment Setup.</p>
-            </div>
-          `
-        ) : `
-          <div style="margin-top:12px;">
-            <p style="color:#059669; font-size:0.9rem; font-weight:600; margin-bottom:10px;">Rent paid on ${s.paidDate} via ${s.paymentMode || "UPI"}.</p>
-            <button class="btn-sm btn-pdf" onclick="openReceipt(${s.id})">Download / View PDF Receipt</button>
-          </div>
-        `}
-      `;
-
+        ${status !== "Paid" ? (activeUpi ? `
+          <div class="qr-box">
+            <p style="font-size:0.86rem;">Scan QR or pay <strong>₹${s.rent}</strong> via UPI</p>
+            <img src="${qrUrl}" alt="UPI QR" />
+            <div><span class="upi-chip">UPI: ${activeUpi}</span> <button class="btn-sm btn-outline" style="height:28px;" onclick="copyUpiId('${activeUpi}')">Copy</button></div>
+            <a href="${upiLink}" class="btn-primary" style="display:inline-block;text-decoration:none;margin-top:12px;">Pay via UPI App</a>
+          </div>` : `<div class="qr-box"><p style="color:#e11d48;font-size:0.86rem;">Owner has not added UPI ID yet.</p></div>`)
+        : `<div style="margin-top:12px;"><p style="color:#059669;font-weight:600;margin-bottom:8px;">Paid on ${s.paidDate} (${s.paymentMode || "UPI"}).</p>
+           <button class="btn-sm btn-pdf" onclick="openReceipt(${s.id})">View PDF Receipt</button></div>`}`;
       renderStudentComplaints(s.id);
     }
 
     document.getElementById("student-pass-form").addEventListener("submit", async e => {
       e.preventDefault();
       const session = JSON.parse(sessionStorage.getItem("pg_session") || "null");
-      if (!session || session.role !== "student") return;
-
       const newPass = document.getElementById("new-student-pass").value.trim();
-      if (newPass.length < 4) {
-        alert("Password must be at least 4 characters.");
-        return;
-      }
-      if (await isPasswordTaken(newPass, session.studentId)) {
-        alert("This password is not available. Please choose a different private password.");
-        return;
-      }
-
+      if (!session || newPass.length < 4) { alert("Password must be 4+ characters."); return; }
+      if (await isPasswordTaken(newPass, session.studentId)) { alert("Password not available."); return; }
       const s = students.find(x => x.id === session.studentId);
-      if (s) {
-        s.password = await hashPassword(newPass);
-        await saveAllData();
-        e.target.reset();
-        alert("Your private password has been updated and encrypted!");
-      }
+      if (s) { s.password = await hashPassword(newPass); await saveAllData(); e.target.reset(); alert("Password updated!"); }
     });
 
     document.getElementById("complaint-form").addEventListener("submit", async e => {
       e.preventDefault();
       const session = JSON.parse(sessionStorage.getItem("pg_session") || "null");
-      if (!session || session.role !== "student") return;
-
-      const s = students.find(x => x.id === session.studentId);
+      const s = students.find(x => x.id === session?.studentId);
       if (!s) return;
-
-      complaints.unshift({
-        id: Date.now(),
-        studentId: s.id,
-        studentName: s.name,
-        room: s.room,
-        category: document.getElementById("c-category").value,
-        desc: document.getElementById("c-desc").value.trim(),
-        status: "Open",
-        resolvedAt: null
-      });
-      await saveAllData();
-      e.target.reset();
-      renderStudentComplaints(s.id);
+      complaints.unshift({ id: Date.now(), studentId: s.id, studentName: s.name, room: s.room, category: document.getElementById("c-category").value, desc: document.getElementById("c-desc").value.trim(), status: "Open", resolvedAt: null });
+      await saveAllData(); e.target.reset(); renderStudentComplaints(s.id);
     });
-
-    function getRemainingHoursText(resolvedAt) {
-      if (!resolvedAt) return "Auto-clears in 24h";
-      const hrsLeft = Math.max(1, Math.ceil((ONE_DAY_MS - (Date.now() - resolvedAt)) / (60 * 60 * 1000)));
-      return `Auto-clears in ~${hrsLeft}h`;
-    }
 
     function renderOwnerComplaints() {
       const box = document.getElementById("owner-complaints");
-      if (complaints.length === 0) {
-        box.innerHTML = `<div class="empty-state">No complaints yet.</div>`;
-        return;
-      }
+      if (!complaints.length) { box.innerHTML = `<div class="empty-state">No complaints yet.</div>`; return; }
       box.innerHTML = complaints.map(c => `
         <div class="item-card">
-          <div class="item-top">
-            <div><strong>${c.category}</strong><span class="room-pill">Room ${c.room}</span></div>
-            <span class="badge ${c.status === 'Resolved' ? 'badge-paid' : 'badge-pending'}">${c.status}</span>
-          </div>
+          <div class="item-top"><strong>${c.category} <span class="room-pill">Room ${c.room}</span></strong>
+            <span class="badge ${c.status === 'Resolved' ? 'badge-paid' : 'badge-pending'}">${c.status}</span></div>
           <p style="font-size:0.85rem;">${c.desc} <small style="color:var(--muted);">(${c.studentName})</small></p>
-          ${c.status === "Open"
-            ? `<button class="btn-sm btn-success" style="width:fit-content;" onclick="resolveComplaint(${c.id})">Mark Resolved</button>`
-            : `<small style="color:#059669; font-weight:600;">✓ Resolved • ${getRemainingHoursText(c.resolvedAt)}</small>`
-          }
-        </div>
-      `).join("");
+          ${c.status === "Open" ? `<button class="btn-sm btn-success" style="width:fit-content;" onclick="resolveComplaint(${c.id})">Mark Resolved</button>` : `<small style="color:#059669;">✓ Resolved</small>`}
+        </div>`).join("");
     }
 
-    function renderStudentComplaints(studentId) {
+    function renderStudentComplaints(sid) {
       const box = document.getElementById("student-complaints");
-      const myComplaints = complaints.filter(c => c.studentId === studentId);
-      if (myComplaints.length === 0) {
-        box.innerHTML = `<div class="empty-state">You have not raised any tickets yet.</div>`;
-        return;
-      }
-      box.innerHTML = myComplaints.map(c => `
+      const mine = complaints.filter(c => c.studentId === sid);
+      if (!mine.length) { box.innerHTML = `<div class="empty-state">No tickets yet.</div>`; return; }
+      box.innerHTML = mine.map(c => `
         <div class="item-card">
-          <div class="item-top">
-            <strong>${c.category}</strong>
-            <span class="badge ${c.status === 'Resolved' ? 'badge-paid' : 'badge-pending'}">${c.status}</span>
-          </div>
+          <div class="item-top"><strong>${c.category}</strong><span class="badge ${c.status === 'Resolved' ? 'badge-paid' : 'badge-pending'}">${c.status}</span></div>
           <p style="font-size:0.85rem;">${c.desc}</p>
-          ${c.status === "Resolved"
-            ? `<small style="color:#059669; font-weight:600;">✓ Issue fixed by Owner • ${getRemainingHoursText(c.resolvedAt)}</small>`
-            : ""
-          }
-        </div>
-      `).join("");
+        </div>`).join("");
     }
 
     window.resolveComplaint = async function(id) {
       const c = complaints.find(x => x.id === id);
-      if (c) {
-        c.status = "Resolved";
-        c.resolvedAt = Date.now();
-        await saveAllData();
-        renderOwnerDashboard();
-      }
+      if (c) { c.status = "Resolved"; c.resolvedAt = Date.now(); await saveAllData(); renderOwnerDashboard(); }
     };
 
     document.getElementById("login-pg-title").innerText = pgConfig.pgName || "ApnaPG";
-    if (sessionStorage.getItem("pg_session")) {
-      openPortal();
-    }
+    if (sessionStorage.getItem("pg_session")) openPortal();
   </script>
 </body>
 </html>
