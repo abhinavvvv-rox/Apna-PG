@@ -13,34 +13,28 @@
   <style>
     :root {
       --bg: #eef2ff;
-      --grid-line: rgba(59, 130, 246, 0.14);
-      --glow-a: rgba(59, 130, 246, 0.32);
-      --glow-b: rgba(16, 185, 129, 0.24);
-      --card: rgba(255, 255, 255, 0.80);
-      --card-border: rgba(59, 130, 246, 0.20);
+      --card: rgba(255, 255, 255, 0.78);
+      --card-border: rgba(99, 102, 241, 0.18);
       --inner-border: rgba(99, 102, 241, 0.16);
       --text: #0f172a;
       --muted: #475569;
-      --input-bg: rgba(255, 255, 255, 0.92);
+      --input-bg: rgba(255, 255, 255, 0.90);
       --input-border: #cbd5e1;
-      --item-bg: rgba(255, 255, 255, 0.92);
+      --item-bg: rgba(255, 255, 255, 0.90);
       --shadow: 0 14px 35px -10px rgba(30, 41, 59, 0.14);
     }
 
     body.dark {
       --bg: #030712;
-      --grid-line: rgba(56, 189, 248, 0.14);
-      --glow-a: rgba(56, 189, 248, 0.28);
-      --glow-b: rgba(139, 92, 246, 0.26);
-      --card: rgba(10, 18, 36, 0.76);
-      --card-border: rgba(56, 189, 248, 0.24);
+      --card: rgba(10, 18, 36, 0.74);
+      --card-border: rgba(139, 92, 246, 0.24);
       --inner-border: rgba(56, 189, 248, 0.20);
       --text: #f8fafc;
       --muted: #94a3b8;
-      --input-bg: rgba(15, 23, 42, 0.88);
+      --input-bg: rgba(15, 23, 42, 0.86);
       --input-border: #334155;
-      --item-bg: rgba(15, 23, 42, 0.86);
-      --shadow: 0 18px 42px -10px rgba(0, 0, 0, 0.70), 0 0 24px -12px rgba(56, 189, 248, 0.25);
+      --item-bg: rgba(15, 23, 42, 0.84);
+      --shadow: 0 18px 42px -10px rgba(0, 0, 0, 0.72), 0 0 28px -12px rgba(139, 92, 246, 0.28);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; }
@@ -55,41 +49,52 @@
       transition: background-color 0.3s ease, color 0.3s ease;
     }
 
-    /* Moving Cyber Neon Grid Background */
+    /* Unique Animated Aurora Mesh + Floating Orbs Background */
     body::before {
       content: "";
       position: fixed;
-      inset: -60px;
-      background-image:
-        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-      background-size: 46px 46px;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 20% 30%, rgba(14, 165, 233, 0.35) 0%, transparent 45%),
+        radial-gradient(circle at 80% 25%, rgba(168, 85, 247, 0.30) 0%, transparent 45%),
+        radial-gradient(circle at 50% 80%, rgba(16, 185, 129, 0.28) 0%, transparent 50%),
+        radial-gradient(circle at 85% 75%, rgba(244, 63, 94, 0.20) 0%, transparent 40%);
+      filter: blur(60px);
       z-index: -2;
       pointer-events: none;
-      animation: moveCyberGrid 14s linear infinite;
+      animation: auroraSpin 22s ease-in-out infinite alternate;
     }
 
-    /* Ambient Neon Glow Overlay */
+    body.dark::before {
+      background:
+        radial-gradient(circle at 20% 30%, rgba(56, 189, 248, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 80% 20%, rgba(139, 92, 246, 0.32) 0%, transparent 45%),
+        radial-gradient(circle at 45% 85%, rgba(20, 184, 166, 0.24) 0%, transparent 50%),
+        radial-gradient(circle at 85% 75%, rgba(236, 72, 153, 0.22) 0%, transparent 42%);
+      filter: blur(75px);
+    }
+
+    /* Subtle Dot Matrix Texture for Depth */
     body::after {
       content: "";
       position: fixed;
       inset: 0;
-      background:
-        radial-gradient(circle at 18% 20%, var(--glow-a) 0%, transparent 45%),
-        radial-gradient(circle at 82% 80%, var(--glow-b) 0%, transparent 48%);
+      background-image: radial-gradient(rgba(99, 102, 241, 0.16) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(ellipse at center, black 40%, transparent 90%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 90%);
       z-index: -1;
       pointer-events: none;
-      animation: pulseGlow 9s ease-in-out infinite alternate;
     }
 
-    @keyframes moveCyberGrid {
-      0%   { transform: translate(0, 0); }
-      100% { transform: translate(46px, 46px); }
+    body.dark::after {
+      background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
     }
 
-    @keyframes pulseGlow {
-      0%   { opacity: 0.75; transform: scale(1); }
-      100% { opacity: 1; transform: scale(1.06); }
+    @keyframes auroraSpin {
+      0%   { transform: translate(0%, 0%) scale(1) rotate(0deg); }
+      50%  { transform: translate(4%, -3%) scale(1.08) rotate(8deg); }
+      100% { transform: translate(-3%, 4%) scale(1.04) rotate(-6deg); }
     }
 
     .login-wrapper {
@@ -102,8 +107,8 @@
     }
     .login-card {
       background: var(--card);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       border: 1px solid var(--card-border);
       box-shadow: var(--shadow);
       border-radius: 22px;
@@ -112,7 +117,7 @@
       overflow: hidden;
     }
     .login-banner {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0284c7 100%);
+      background: linear-gradient(135deg, #0f172a 0%, #312e81 55%, #0284c7 100%);
       color: #fff;
       padding: 26px 22px;
       text-align: center;
@@ -179,9 +184,9 @@
     }
 
     .topbar {
-      background: linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(30, 58, 138, 0.92) 55%, rgba(2, 132, 199, 0.92) 100%);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.88) 0%, rgba(49, 46, 129, 0.88) 55%, rgba(2, 132, 199, 0.88) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       color: #fff;
       padding: 14px 18px;
       display: flex;
@@ -190,8 +195,8 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      border-bottom: 1px solid rgba(56, 189, 248, 0.25);
-      box-shadow: 0 6px 20px rgba(2, 132, 199, 0.18);
+      border-bottom: 1px solid rgba(167, 139, 250, 0.25);
+      box-shadow: 0 6px 24px rgba(49, 46, 129, 0.20);
     }
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand-icon {
@@ -224,8 +229,8 @@
 
     .card {
       background: var(--card);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--card-border);
       padding: 18px;
       border-radius: 16px;
@@ -245,7 +250,7 @@
     .stats-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
     .stat { position: relative; overflow: hidden; padding: 16px 14px; }
     .stat::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; }
-    .stat-total::before { background: linear-gradient(90deg, #38bdf8, #6366f1); }
+    .stat-total::before { background: linear-gradient(90deg, #38bdf8, #8b5cf6); }
     .stat-paid::before { background: linear-gradient(90deg, #10b981, #059669); }
     .stat-pending::before { background: linear-gradient(90deg, #f43f5e, #e11d48); }
 
@@ -274,12 +279,12 @@
     }
     input:focus, select:focus {
       outline: none;
-      border-color: #38bdf8;
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22);
+      border-color: #8b5cf6;
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.20);
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #0284c7 0%, #4f46e5 100%);
+      background: linear-gradient(135deg, #0284c7 0%, #6366f1 55%, #8b5cf6 100%);
       color: #fff;
       border: none;
       padding: 12px;
@@ -287,10 +292,10 @@
       font-weight: 700;
       font-size: 0.92rem;
       cursor: pointer;
-      box-shadow: 0 4px 16px rgba(2, 132, 199, 0.35);
+      box-shadow: 0 4px 16px rgba(99, 102, 241, 0.35);
       transition: transform 0.15s ease, box-shadow 0.2s;
     }
-    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(56, 189, 248, 0.45); }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(139, 92, 246, 0.45); }
 
     .btn-sm {
       display: inline-flex;
@@ -313,8 +318,8 @@
     .btn-wa { background: linear-gradient(135deg, #22c55e, #16a34a); color: #fff; }
     .btn-call { background: linear-gradient(135deg, #0ea5e9, #0284c7); color: #fff; }
     .btn-pdf { background: linear-gradient(135deg, #1e293b, #334155); color: #fff; }
-    .btn-outline { background: rgba(56, 189, 248, 0.12); color: #0284c7; border: 1px solid rgba(56, 189, 248, 0.28); }
-    body.dark .btn-outline { color: #7dd3fc; border-color: rgba(56, 189, 248, 0.30); }
+    .btn-outline { background: rgba(99, 102, 241, 0.12); color: #4f46e5; border: 1px solid rgba(99, 102, 241, 0.28); }
+    body.dark .btn-outline { color: #a5b4fc; border-color: rgba(139, 92, 246, 0.34); }
     .btn-undo { background: rgba(249, 115, 22, 0.14); color: #c2410c; border: 1px solid rgba(249, 115, 22, 0.28); }
     body.dark .btn-undo { color: #fdba74; }
     .btn-danger { background: rgba(244, 63, 94, 0.14); color: #e11d48; border: 1px solid rgba(244, 63, 94, 0.26); }
@@ -325,12 +330,12 @@
     .badge-info {
       font-size: 0.74rem;
       font-weight: 700;
-      background: rgba(2, 132, 199, 0.12);
-      color: #0369a1;
+      background: rgba(99, 102, 241, 0.12);
+      color: #4338ca;
       padding: 5px 10px;
       border-radius: 99px;
     }
-    body.dark .badge-info { color: #7dd3fc; }
+    body.dark .badge-info { color: #a5b4fc; }
 
     .list-container { display: flex; flex-direction: column; gap: 12px; }
     .item-card {
@@ -344,8 +349,8 @@
       transition: transform 0.15s ease, border-color 0.2s, box-shadow 0.2s;
     }
     .item-card:hover {
-      border-color: rgba(56, 189, 248, 0.55);
-      box-shadow: 0 6px 20px -8px rgba(56, 189, 248, 0.28);
+      border-color: rgba(139, 92, 246, 0.55);
+      box-shadow: 0 6px 20px -8px rgba(139, 92, 246, 0.28);
     }
     .item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .room-pill {
@@ -411,7 +416,7 @@
       padding: 16px;
       border-radius: 12px;
       margin: 14px 0;
-      border: 1.5px dashed #38bdf8;
+      border: 1.5px dashed #8b5cf6;
     }
     .qr-box img {
       width: 155px; height: 155px;
@@ -426,15 +431,15 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(56, 189, 248, 0.14);
-      color: #0284c7;
+      background: rgba(99, 102, 241, 0.14);
+      color: #4f46e5;
       padding: 5px 10px;
       border-radius: 8px;
       font-size: 0.8rem;
       font-weight: 700;
       margin-top: 6px;
     }
-    body.dark .upi-chip { color: #7dd3fc; }
+    body.dark .upi-chip { color: #a5b4fc; }
 
     .empty-state { text-align: center; color: var(--muted); font-size: 0.88rem; padding: 20px 0; }
 
@@ -1111,7 +1116,7 @@
       const adv = Number(s.advanceMonths || 0);
       const txt = encodeURIComponent(`*${pgName} - RECEIPT*\nNo: ${receiptId}\nName: ${s.name}\nRoom: ${s.room}\nRent Paid: ₹${totalAmt} (${months} Month${months > 1 ? "s" : ""}, ${s.paymentMode || "UPI"})\n${adv > 0 ? `Advance Left: +${adv} Month(s)\n` : ""}Date: ${s.paidDate}\nStatus: PAID ✅`);
       document.getElementById("receipt-box").innerHTML = `
-        <div style="background:linear-gradient(135deg,#0f172a,#1e3a8a,#0284c7);color:#fff;padding:14px;border-radius:10px;text-align:center;margin-bottom:14px;">
+        <div style="background:linear-gradient(135deg,#0f172a,#312e81,#0284c7);color:#fff;padding:14px;border-radius:10px;text-align:center;margin-bottom:14px;">
           <h2 style="font-size:1.15rem;font-weight:800;">${pgName}</h2>
           <p style="font-size:0.78rem;color:#bae6fd;">Official Rent Receipt • #${receiptId}</p>
         </div>
@@ -1138,7 +1143,7 @@
       const amtInput = document.getElementById("custom-pay-amt");
       const amt = Number(amtInput ? amtInput.value : 0);
       if (!amt || amt <= 0) { alert("Enter a valid amount."); return; }
-      const upiLink = `upi://pay?pa=${upi}&pn=${cleanPgName}&am=${amt}&cu=INR`;
+      const upiLink = `upi://pay?pa=${upi}&pn=${cleanPgName}&cu=INR`;
       const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(upiLink)}`;
       document.getElementById("student-qr-img").src = qrUrl;
       document.getElementById("student-upi-btn").href = upiLink;
@@ -1177,7 +1182,7 @@
       const activeUpi = (pgConfig.upiId || "").trim();
       const pgName = pgConfig.pgName || "ApnaPG";
       const cleanPgName = pgName.replace(/[^a-zA-Z0-9]/g, "");
-      const upiLink = `upi://pay?pa=${activeUpi}&pn=${cleanPgName}&am=${balance}&cu=INR`;
+      const upiLink = `upi://pay?pa=${activeUpi}&pn=${cleanPgName}&cu=INR`;
       const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(upiLink)}`;
       const badgeClass = status === 'Paid' ? 'badge-paid' : (status === 'Partial' ? 'badge-partial' : 'badge-overdue');
       const req = s.pendingRequest;
@@ -1209,9 +1214,9 @@
             <p style="font-size:0.86rem; margin-bottom:8px;">Pay any amount (default balance: <strong>₹${balance}</strong>)</p>
             <div class="row-2" style="max-width:280px; margin:0 auto 10px;">
               <input type="number" id="custom-pay-amt" value="${balance}" min="1" placeholder="Amount (₹)" style="padding:8px 10px;" />
-              <button type="button" class="btn-sm btn-outline" style="height:38px;" onclick="updateStudentQR('${activeUpi}', '${cleanPgName}')">Update QR</button>
+              <button type="button" class="btn-sm btn-outline" style="height:38px;" onclick="updateStudentQR('${activeUpi}', '${cleanPgName}')">Update Amount</button>
             </div>
-            <p style="font-size:0.82rem;">Scanning QR for <strong id="qr-amt-label">₹${balance}</strong></p>
+            <p style="font-size:0.82rem;">Scan QR & enter <strong id="qr-amt-label">₹${balance}</strong> in your UPI app</p>
             <img id="student-qr-img" src="${qrUrl}" alt="UPI QR" />
             <div><span class="upi-chip">UPI: ${activeUpi}</span> <button class="btn-sm btn-outline" style="height:28px;" onclick="copyUpiId('${activeUpi}')">Copy</button></div>
             <a id="student-upi-btn" href="${upiLink}" class="btn-primary" style="display:inline-block;text-decoration:none;margin-top:12px;">Pay via UPI App</a>
