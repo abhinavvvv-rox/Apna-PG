@@ -12,90 +12,115 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #eef2ff;
-      --card: rgba(255, 255, 255, 0.78);
+      --bg: #dbeafe;
+      --card: rgba(255, 255, 255, 0.80);
       --card-border: rgba(99, 102, 241, 0.18);
       --inner-border: rgba(99, 102, 241, 0.16);
       --text: #0f172a;
       --muted: #475569;
-      --input-bg: rgba(255, 255, 255, 0.90);
+      --input-bg: rgba(255, 255, 255, 0.92);
       --input-border: #cbd5e1;
-      --item-bg: rgba(255, 255, 255, 0.90);
+      --item-bg: rgba(255, 255, 255, 0.92);
       --shadow: 0 14px 35px -10px rgba(30, 41, 59, 0.14);
     }
 
     body.dark {
-      --bg: #030712;
-      --card: rgba(10, 18, 36, 0.74);
+      --bg: #060b19;
+      --card: rgba(10, 18, 36, 0.78);
       --card-border: rgba(139, 92, 246, 0.24);
       --inner-border: rgba(56, 189, 248, 0.20);
       --text: #f8fafc;
       --muted: #94a3b8;
-      --input-bg: rgba(15, 23, 42, 0.86);
+      --input-bg: rgba(15, 23, 42, 0.88);
       --input-border: #334155;
-      --item-bg: rgba(15, 23, 42, 0.84);
+      --item-bg: rgba(15, 23, 42, 0.86);
       --shadow: 0 18px 42px -10px rgba(0, 0, 0, 0.72), 0 0 28px -12px rgba(139, 92, 246, 0.28);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; }
 
+    /* Cozy PG & Hostel Animated Skyline Background */
     body {
-      background-color: var(--bg);
+      background: linear-gradient(180deg, #dbeafe 0%, #eff6ff 60%, #e0f2fe 100%);
+      background-attachment: fixed;
       min-height: 100vh;
       color: var(--text);
       padding-bottom: 48px;
       position: relative;
       overflow-x: hidden;
-      transition: background-color 0.3s ease, color 0.3s ease;
+      transition: background 0.3s ease, color 0.3s ease;
     }
 
-    /* Unique Animated Aurora Mesh + Floating Orbs Background */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: -40%;
-      background:
-        radial-gradient(circle at 20% 30%, rgba(14, 165, 233, 0.35) 0%, transparent 45%),
-        radial-gradient(circle at 80% 25%, rgba(168, 85, 247, 0.30) 0%, transparent 45%),
-        radial-gradient(circle at 50% 80%, rgba(16, 185, 129, 0.28) 0%, transparent 50%),
-        radial-gradient(circle at 85% 75%, rgba(244, 63, 94, 0.20) 0%, transparent 40%);
-      filter: blur(60px);
-      z-index: -2;
-      pointer-events: none;
-      animation: auroraSpin 22s ease-in-out infinite alternate;
+    body.dark {
+      background: linear-gradient(180deg, #060b19 0%, #0f172a 55%, #1e1b4b 100%);
+      background-attachment: fixed;
     }
 
-    body.dark::before {
-      background:
-        radial-gradient(circle at 20% 30%, rgba(56, 189, 248, 0.28) 0%, transparent 45%),
-        radial-gradient(circle at 80% 20%, rgba(139, 92, 246, 0.32) 0%, transparent 45%),
-        radial-gradient(circle at 45% 85%, rgba(20, 184, 166, 0.24) 0%, transparent 50%),
-        radial-gradient(circle at 85% 75%, rgba(236, 72, 153, 0.22) 0%, transparent 42%);
-      filter: blur(75px);
-    }
-
-    /* Subtle Dot Matrix Texture for Depth */
-    body::after {
-      content: "";
+    .pg-sky-bg {
       position: fixed;
       inset: 0;
-      background-image: radial-gradient(rgba(99, 102, 241, 0.16) 1px, transparent 1px);
-      background-size: 28px 28px;
-      mask-image: radial-gradient(ellipse at center, black 40%, transparent 90%);
-      -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 90%);
       z-index: -1;
       pointer-events: none;
+      overflow: hidden;
+    }
+    .pg-sky-bg svg {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 55vh;
+      min-height: 260px;
     }
 
-    body.dark::after {
-      background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+    /* Drifting Clouds */
+    .cloud { animation: driftCloud 36s linear infinite; opacity: 0.7; }
+    .cloud-2 { animation: driftCloud 52s linear infinite reverse; opacity: 0.45; }
+    @keyframes driftCloud {
+      from { transform: translateX(-120px); }
+      to   { transform: translateX(120px); }
     }
 
-    @keyframes auroraSpin {
-      0%   { transform: translate(0%, 0%) scale(1) rotate(0deg); }
-      50%  { transform: translate(4%, -3%) scale(1.08) rotate(8deg); }
-      100% { transform: translate(-3%, 4%) scale(1.04) rotate(-6deg); }
+    /* Twinkling PG Windows */
+    .win-light {
+      fill: #bae6fd;
+      transition: fill 0.4s ease;
     }
+    body.dark .win-light {
+      fill: #fde047;
+      animation: windowGlow 4s ease-in-out infinite alternate;
+    }
+    body.dark .win-light.alt { animation-delay: 1.8s; fill: #fbbf24; }
+    body.dark .win-light.dim { opacity: 0.22; animation: none; }
+    @keyframes windowGlow {
+      0%   { opacity: 0.95; }
+      50%  { opacity: 0.55; }
+      100% { opacity: 1; }
+    }
+
+    /* Floating Moon / Sun */
+    .sky-orb {
+      position: absolute;
+      top: 12%;
+      right: 10%;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fde047 30%, #f59e0b 100%);
+      box-shadow: 0 0 40px rgba(251, 191, 36, 0.55);
+      transition: all 0.4s ease;
+    }
+    body.dark .sky-orb {
+      background: radial-gradient(circle at 30% 30%, #f8fafc 10%, #cbd5e1 100%);
+      box-shadow: 0 0 32px rgba(226, 232, 240, 0.4);
+    }
+
+    /* Buildings Theme Colors */
+    .bldg-back  { fill: #bfdbfe; }
+    .bldg-mid   { fill: #93c5fd; }
+    .bldg-front { fill: #60a5fa; }
+    body.dark .bldg-back  { fill: #0f172a; }
+    body.dark .bldg-mid   { fill: #1e293b; }
+    body.dark .bldg-front { fill: #0b1120; }
 
     .login-wrapper {
       min-height: 100vh;
@@ -461,15 +486,92 @@
     }
 
     @media print {
-      .no-print { display: none !important; }
+      .no-print, .pg-sky-bg { display: none !important; }
       body { background: #fff !important; }
-      body::before, body::after { display: none !important; }
       .modal { position: static; background: none; padding: 0; }
       .modal-content { box-shadow: none; border: 1px solid #cbd5e1; max-width: 100%; }
     }
   </style>
 </head>
 <body>
+
+  <!-- Animated PG & Hostel Skyline Background -->
+  <div class="pg-sky-bg" aria-hidden="true">
+    <div class="sky-orb"></div>
+    <svg viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice">
+      <!-- Clouds -->
+      <g class="cloud" fill="rgba(255,255,255,0.45)">
+        <ellipse cx="220" cy="70" rx="58" ry="18" />
+        <ellipse cx="255" cy="58" rx="36" ry="16" />
+        <ellipse cx="920" cy="90" rx="64" ry="19" />
+      </g>
+      <g class="cloud-2" fill="rgba(255,255,255,0.3)">
+        <ellipse cx="600" cy="60" rx="52" ry="16" />
+        <ellipse cx="1220" cy="75" rx="68" ry="20" />
+      </g>
+
+      <!-- Back Layer Buildings -->
+      <g class="bldg-back">
+        <rect x="40" y="190" width="110" height="210" rx="4" />
+        <rect x="260" y="160" width="130" height="240" rx="4" />
+        <rect x="520" y="180" width="120" height="220" rx="4" />
+        <rect x="780" y="150" width="140" height="250" rx="4" />
+        <rect x="1060" y="175" width="125" height="225" rx="4" />
+        <rect x="1290" y="195" width="110" height="205" rx="4" />
+      </g>
+
+      <!-- Mid Layer PG Hostels -->
+      <g class="bldg-mid">
+        <rect x="120" y="210" width="120" height="190" rx="5" />
+        <rect x="380" y="195" width="150" height="205" rx="5" />
+        <rect x="650" y="205" width="145" height="195" rx="5" />
+        <rect x="920" y="190" width="155" height="210" rx="5" />
+        <rect x="1180" y="215" width="135" height="185" rx="5" />
+      </g>
+
+      <!-- Front Cozy PG Houses -->
+      <g class="bldg-front">
+        <rect x="0" y="265" width="150" height="135" />
+        <polygon points="150,265 230,215 310,265" />
+        <rect x="160" y="265" width="140" height="135" />
+        <rect x="320" y="245" width="120" height="155" rx="4" />
+        <rect x="460" y="275" width="160" height="125" />
+        <polygon points="620,275 710,220 800,275" />
+        <rect x="630" y="275" width="160" height="125" />
+        <rect x="815" y="250" width="130" height="150" rx="4" />
+        <rect x="965" y="270" width="170" height="130" />
+        <polygon points="1140,270 1230,220 1320,270" />
+        <rect x="1150" y="270" width="160" height="130" />
+        <rect x="1325" y="255" width="115" height="145" />
+      </g>
+
+      <!-- Glowing Windows -->
+      <g>
+        <rect class="win-light" x="190" y="285" width="18" height="22" rx="2" />
+        <rect class="win-light alt" x="225" y="285" width="18" height="22" rx="2" />
+        <rect class="win-light dim" x="190" y="325" width="18" height="22" rx="2" />
+        <rect class="win-light" x="225" y="325" width="18" height="22" rx="2" />
+
+        <rect class="win-light alt" x="345" y="270" width="16" height="20" rx="2" />
+        <rect class="win-light" x="378" y="270" width="16" height="20" rx="2" />
+        <rect class="win-light" x="410" y="270" width="16" height="20" rx="2" />
+        <rect class="win-light dim" x="345" y="305" width="16" height="20" rx="2" />
+        <rect class="win-light alt" x="378" y="305" width="16" height="20" rx="2" />
+
+        <rect class="win-light" x="665" y="295" width="20" height="24" rx="2" />
+        <rect class="win-light alt" x="700" y="295" width="20" height="24" rx="2" />
+        <rect class="win-light" x="735" y="295" width="20" height="24" rx="2" />
+
+        <rect class="win-light alt" x="840" y="275" width="16" height="22" rx="2" />
+        <rect class="win-light dim" x="875" y="275" width="16" height="22" rx="2" />
+        <rect class="win-light" x="910" y="275" width="16" height="22" rx="2" />
+
+        <rect class="win-light" x="1185" y="295" width="18" height="22" rx="2" />
+        <rect class="win-light alt" x="1220" y="295" width="18" height="22" rx="2" />
+        <rect class="win-light" x="1255" y="295" width="18" height="22" rx="2" />
+      </g>
+    </svg>
+  </div>
 
   <section id="login-screen" class="login-wrapper">
     <div class="login-card">
