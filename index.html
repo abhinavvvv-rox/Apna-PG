@@ -59,7 +59,7 @@
     .pg-sky-bg {
       position: fixed;
       inset: 0;
-      z-index: -1;
+      z-index: 0;
       pointer-events: none;
       overflow: hidden;
     }
@@ -129,6 +129,10 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
+    }
+    .login-wrapper, #app-shell {
+      position: relative;
+      z-index: 2;
     }
     .login-card {
       background: var(--card);
